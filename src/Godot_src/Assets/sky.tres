@@ -1,0 +1,15 @@
+[gd_resource type="Environment" load_steps=3 format=3 uid="uid://7p7i2lxlr2o7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_84ukc"]
+sky_top_color = Color(0.286275, 0.8, 0.905882, 1)
+sky_horizon_color = Color(0.921569, 0.611765, 0, 1)
+ground_bottom_color = Color(0.164706, 0.101961, 0.486275, 1)
+ground_horizon_color = Color(0.945098, 0.52549, 0.337255, 1)
+
+[sub_resource type="Sky" id="Sky_xm5jp"]
+sky_material = SubResource("ProceduralSkyMaterial_84ukc")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_xm5jp")
+ambient_light_source = 3
