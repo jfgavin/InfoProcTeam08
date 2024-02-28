@@ -1,0 +1,188 @@
+[gd_scene load_steps=18 format=3 uid="uid://bdhj2p6dyi0bx"]
+
+[ext_resource type="Script" path="res://Scripts/Player.gd" id="1_0dwo5"]
+[ext_resource type="Texture2D" uid="uid://bjlxq181r2eg3" path="res://Assets/Textures/Stone_Tiles_2/stone_tiles_02_disp_2k.png" id="1_tcwfr"]
+[ext_resource type="Texture2D" uid="uid://b6uo5fwbchs5m" path="res://Assets/Textures/Worn_Pattern_Pavers/worn_patterned_pavers_disp_2k.png" id="1_uy075"]
+[ext_resource type="Texture2D" uid="uid://da20kv2jokhsr" path="res://Assets/Textures/Stone_Tiles_2/stone_tiles_02_nor_gl_2k.png" id="2_cp2j7"]
+[ext_resource type="Texture2D" uid="uid://cbmg0ijv3nuho" path="res://Assets/Textures/Worn_Pattern_Pavers/worn_patterned_pavers_nor_gl_2k.png" id="2_e3ejx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ro6gu"]
+sky_top_color = Color(0.231373, 0.419608, 0.835294, 1)
+sky_horizon_color = Color(0.882353, 0.564706, 0.45098, 1)
+ground_bottom_color = Color(0.172549, 0.172549, 0.188235, 1)
+ground_horizon_color = Color(0.917647, 0.545098, 0.372549, 1)
+
+[sub_resource type="Sky" id="Sky_5wl66"]
+sky_material = SubResource("ProceduralSkyMaterial_ro6gu")
+
+[sub_resource type="Environment" id="Environment_jubop"]
+background_mode = 2
+sky = SubResource("Sky_5wl66")
+ambient_light_source = 3
+ambient_light_color = Color(0.929412, 0.847059, 0.968627, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_c13hp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_01anw"]
+albedo_color = Color(1, 0.24554, 0.380822, 1)
+albedo_texture = ExtResource("1_uy075")
+normal_enabled = true
+normal_scale = -15.21
+normal_texture = ExtResource("2_e3ejx")
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3tehf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hu0sr"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_2nq8r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6h68n"]
+albedo_color = Color(0, 0.625464, 0.957409, 1)
+albedo_texture = ExtResource("1_uy075")
+normal_enabled = true
+normal_scale = -4.39
+normal_texture = ExtResource("2_e3ejx")
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sblkp"]
+height = 1.0
+radius = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3s0ve"]
+albedo_color = Color(0.80074, 0.53429, 0.274813, 1)
+albedo_texture = ExtResource("1_tcwfr")
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("2_cp2j7")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b7tcr"]
+material = SubResource("StandardMaterial3D_3s0ve")
+top_radius = 10.0
+bottom_radius = 9.0
+height = 1.0
+
+[node name="Main" type="Node"]
+
+[node name="Spatial" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="Spatial"]
+transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, 0, 6.72521, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Spatial"]
+environment = SubResource("Environment_jubop")
+
+[node name="Player1" type="RigidBody3D" parent="Spatial" node_paths=PackedStringArray("cam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 8)
+angular_damp = 2.0
+script = ExtResource("1_0dwo5")
+rolling_force = 6
+jump_impulse = null
+cam_smooth = null
+cam = NodePath("../../Control/HBoxContainer/SubViewportContainer1/SubViewport1/Camera1")
+f_contr = "forward"
+b_contr = "back"
+l_contr = "left"
+r_contr = "right"
+j_contr = "jump"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spatial/Player1"]
+mesh = SubResource("SphereMesh_c13hp")
+surface_material_override/0 = SubResource("StandardMaterial3D_01anw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spatial/Player1"]
+shape = SubResource("SphereShape3D_3tehf")
+
+[node name="FloorCheck" type="RayCast3D" parent="Spatial/Player1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.12231, 0)
+
+[node name="Area3D" type="Area3D" parent="Spatial/Player1" groups=["Players"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spatial/Player1/Area3D"]
+shape = SubResource("SphereShape3D_hu0sr")
+
+[node name="Player2" type="RigidBody3D" parent="Spatial" node_paths=PackedStringArray("cam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -8)
+angular_damp = 2.0
+script = ExtResource("1_0dwo5")
+rolling_force = 6
+jump_impulse = null
+cam_smooth = null
+cam = NodePath("../../Control/HBoxContainer/SubViewportContainer2/SubViewport2/Camera2")
+f_contr = "forward2"
+b_contr = "back2"
+l_contr = "left2"
+r_contr = "right2"
+j_contr = "jump"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spatial/Player2"]
+shape = SubResource("SphereShape3D_3tehf")
+
+[node name="FloorCheck" type="RayCast3D" parent="Spatial/Player2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.12231, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spatial/Player2"]
+mesh = SubResource("SphereMesh_2nq8r")
+surface_material_override/0 = SubResource("StandardMaterial3D_6h68n")
+
+[node name="Area3D" type="Area3D" parent="Spatial/Player2" groups=["Players"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spatial/Player2/Area3D"]
+shape = SubResource("SphereShape3D_hu0sr")
+
+[node name="Platform" type="StaticBody3D" parent="Spatial"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spatial/Platform"]
+shape = SubResource("CylinderShape3D_sblkp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spatial/Platform"]
+mesh = SubResource("CylinderMesh_b7tcr")
+
+[node name="DeathZone" type="Area3D" parent="Spatial"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer1" type="SubViewportContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport1" type="SubViewport" parent="Control/HBoxContainer/SubViewportContainer1"]
+handle_input_locally = false
+size = Vector2i(574, 648)
+render_target_update_mode = 4
+
+[node name="Camera1" type="Camera3D" parent="Control/HBoxContainer/SubViewportContainer1/SubViewport1"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 5, 16)
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport2" type="SubViewport" parent="Control/HBoxContainer/SubViewportContainer2"]
+handle_input_locally = false
+size = Vector2i(574, 648)
+render_target_update_mode = 4
+
+[node name="Camera2" type="Camera3D" parent="Control/HBoxContainer/SubViewportContainer2/SubViewport2"]
+transform = Transform3D(-1, 4.37114e-08, -7.57103e-08, 0, 0.866025, 0.5, 8.74228e-08, 0.5, -0.866025, 0, 5, -16)
+
+[connection signal="area_entered" from="Spatial/Player1/Area3D" to="Spatial/Player1" method="_on_area_3d_area_entered"]
+[connection signal="area_entered" from="Spatial/Player2/Area3D" to="Spatial/Player2" method="_on_area_3d_area_entered"]
