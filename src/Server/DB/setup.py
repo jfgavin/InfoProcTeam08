@@ -1,5 +1,4 @@
 import sqlite3
-import os
 
 def create_sql_stmt(table_name, attrs: dict):
     return f"CREATE TABLE {table_name}({"".join([str(key) + " " + str(vals) + (", " if key != list(attrs.items())[-1][0] else "") for key, vals in list(attrs.items())])})"
@@ -12,7 +11,8 @@ def create_tables(db_path):
         "high_score": "INTEGER",
         "kills": "INTEGER",
         "deaths": "INTEGER",
-        # "FOREIGN KEY (marble_type)": "REFERENCES Marbles(marble_type)"
+        "marble_type": "TEXT",
+        "FOREIGN KEY (marble_type)": "REFERENCES Marbles(marble_type)"
     }
 
     marble_attrs = {
