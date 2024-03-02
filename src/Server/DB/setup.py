@@ -1,7 +1,7 @@
 import sqlite3
 
 def create_sql_stmt(table_name, attrs: dict):
-    return f"CREATE TABLE {table_name}({"".join([str(key) + " " + str(vals) + (", " if key != list(attrs.items())[-1][0] else "") for key, vals in list(attrs.items())])})"
+    return f'CREATE TABLE {table_name}({"".join([str(key) + " " + str(vals) + (", " if key != list(attrs.items())[-1][0] else "") for key, vals in list(attrs.items())])})'
 
 def create_tables(db_path):
     db = sqlite3.connect(db_path)
@@ -25,6 +25,8 @@ def create_tables(db_path):
 
     db.execute(create_sql_stmt("Marbles", marble_attrs))
     db.execute(create_sql_stmt("Users", user_attrs))
+    # print(create_sql_stmt("Marbles", marble_attrs))
+    # print(create_sql_stmt("Users", user_attrs))
     
 
     
