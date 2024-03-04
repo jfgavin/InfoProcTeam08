@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Request, Response, WebSocket
 from Models.User import User, ScoreChange, MarbleChange
 from DB.sqlite_db import init
 
@@ -86,7 +86,25 @@ async def chng_marble_type(req: MarbleChange):
     except Exception:
         return {"status": "failed"}
 
-# TODO: websockets to run the game
+conns = {}
+
+@app.websocket("/game/{username}")
+async def sync_game_data(username: str, websocket: WebSocket):
+    await websocket.accept()
+    conns[username] = websocket
+
+    try:
+        while True:
+            res = await websocket.receive_json()
+            for user, user_ws in list(conns.items()):
+                if user != username:
+                    await user_ws.send_json({
+                       "username": username,
+                       "position": res["message"]
+                   })
+    except:
+        del conns[username]
+        websocket.close()
 
 @app.get("/")
 async def get_root():
@@ -96,4 +114,4 @@ async def get_root():
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("main:app", port=3000, host='localhost', reload=True)
+    uvicorn.run("main:app", port=8080, host='localhost', reload=True)
