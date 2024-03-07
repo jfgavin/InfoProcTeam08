@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Data Stream</title>
+</head>
+<body>
+    <h1>Live Data Stream</h1>
+    <div id="data"></div>
+
+    <script>
+        // Create WebSocket connection
+        const socket = new WebSocket('ws://localhost:12000');
+
+        // Connection opened
+        socket.addEventListener('open', function (event) {
+            console.log('Connected to WebSocket server');
+        });
+
+        // Listen for messages
+        socket.addEventListener('message', function (event) {
+            console.log('Received data: ', event.data);
+            // Update the HTML element with received data
+            document.getElementById('data').innerText = 'Received data: ' + event.data;
+        });
+    </script>
+</body>
+</html>
