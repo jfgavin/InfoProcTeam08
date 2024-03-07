@@ -39,6 +39,7 @@ async def get_user_data(req: Request):
             res = db.get_user_data(req_data["username"])
             if len(res) > 0 and len(res[0]) > 2:
                 return {
+                    "status": "success",
                     "high_score": res[0][0],
                     "kills": res[0][1],
                     "deaths": res[0][2]
