@@ -114,4 +114,4 @@ async def get_root():
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("main:app", port=8080, host='localhost', reload=True)
+    uvicorn.run("main:app", port=8080, host='0.0.0.0', reload=True)
