@@ -110,9 +110,13 @@ async def sync_game_data(username: str, websocket: WebSocket):
         del conns[username]
         websocket.close()
 
+def custom_headers():
+    headers = {"Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp"}
+    return headers
+
 @app.get("/")
 async def get_root():
-    headers = {"Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp"}
+    headers = custom_headers()
     return FileResponse("Game/Webgame1.html", headers=headers)
 
 app.add_middleware(
@@ -123,8 +127,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.mount("/", StaticFiles(directory="Game"), name="Game")
+@app.get("/{file_path:path}")
+async def static_game_assets(file_path: str):
+    # res = 
+    # res.headers = custom_headers()
+    return FileResponse(f"Game/{file_path}", headers=custom_headers())
 
+# app.mount("/", StaticFiles(directory="Game"), name="Game")
 
 if __name__ == "__main__":
     import uvicorn
