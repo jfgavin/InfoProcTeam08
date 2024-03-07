@@ -1,6 +1,9 @@
 from fastapi import FastAPI, Request, Response, WebSocket
 from Models.User import User, ScoreChange, MarbleChange
 from DB.sqlite_db import init
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
@@ -109,10 +112,31 @@ async def sync_game_data(username: str, websocket: WebSocket):
 
 @app.get("/")
 async def get_root():
-    return Response(status_code=200)
+    headers = {"Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp"}
+    return FileResponse("Game/Webgame1.html", headers=headers)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.mount("/", StaticFiles(directory="Game"), name="Game")
 
 
 if __name__ == "__main__":
     import uvicorn
 
+    # https
+    # generate keys: openssl req -x509 -newkey rsa:4096 -nodes -out cert.pem -keyout key.pem -days 365
+    # uvicorn.run("main:app", ssl_keyfile="Credentials/key.pem", ssl_certfile="Credentials/cert.pem", port=8080, host='0.0.0.0', reload=True)
+    
+    # http
     uvicorn.run("main:app", port=8080, host='0.0.0.0', reload=True)
+
+
+    # works with:
+    # npm install local-web-server
+    # npx local-web-server --https --cors.embedder-policy "require-corp" --cors.opener-policy "same-origin" --directory "."
