@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://bdhj2p6dyi0bx"]
+[gd_scene load_steps=24 format=3 uid="uid://bdhj2p6dyi0bx"]
 
 [ext_resource type="Script" path="res://HandleMultiplayer.gd" id="1_wiu2k"]
 [ext_resource type="PackedScene" uid="uid://bgsnbijsoxky1" path="res://player_scene.tscn" id="2_5t7wx"]
@@ -13,6 +13,7 @@
 [ext_resource type="FontFile" uid="uid://bmv87t8na4wv3" path="res://Assets/Fonts/degrassi/degrassi.otf" id="11_dx6g7"]
 [ext_resource type="Script" path="res://MenuCameraMotion.gd" id="11_smmer"]
 [ext_resource type="AudioStream" uid="uid://bcirokrg88hf5" path="res://Assets/Sound/SewerJam.wav" id="13_jvitd"]
+[ext_resource type="Script" path="res://Scripts/Scoreboard.gd" id="13_x6iml"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ro6gu"]
 sky_top_color = Color(0.231373, 0.419608, 0.835294, 1)
@@ -209,6 +210,23 @@ text = "Join"
 [node name="Customize" type="Button" parent="Control/MainMenu/VBoxContainer"]
 layout_mode = 2
 text = "Customisation"
+
+[node name="Scoreboard" type="VBoxContainer" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 71.0
+grow_horizontal = 2
+script = ExtResource("13_x6iml")
+
+[node name="PlayerUsernames" type="HBoxContainer" parent="Control/Scoreboard"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerScores" type="HBoxContainer" parent="Control/Scoreboard"]
+layout_mode = 2
+size_flags_vertical = 3
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("13_jvitd")
