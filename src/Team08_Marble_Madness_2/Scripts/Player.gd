@@ -1,7 +1,7 @@
 extends RigidBody3D
 
-@export var rolling_force = 200
-@export var jump_impulse = 10
+@export var rolling_force = 400
+@export var jump_impulse = 600
 @export var cam_smooth = 3.0
 @export var cam: Camera3D
 @export var f_contr: String
@@ -9,10 +9,14 @@ extends RigidBody3D
 @export var l_contr: String
 @export var r_contr: String
 @export var j_contr: String
+@export var Player_Variables: Resource
 var respawn: Vector3
 var offset: Vector3
 var forward: Vector3
 var right: Vector3
+
+func _enter_tree():
+	set_multiplayer_authority(name.to_int())
 
 func _ready():
 	$FloorCheck.set_as_top_level(true)
@@ -35,13 +39,14 @@ func cam_handler(delta):
 func get_cam_directions():
 	forward = -cam.global_transform.basis.x.normalized()
 	right = forward.cross(Vector3.UP)
+	score_update(1)
 	
 func _physics_process(delta):
 	$FloorCheck.global_transform.origin = global_transform.origin
 	
 	get_cam_directions()
 	cam_handler(delta)
-
+	#if is_multiplayer_authority():
 	if Input.is_action_pressed(f_contr):
 		apply_torque(forward * rolling_force * delta)
 
@@ -57,13 +62,31 @@ func _physics_process(delta):
 	var is_on_floor = $FloorCheck.is_colliding()
 	if Input.is_action_just_pressed(j_contr) and is_on_floor:
 		apply_central_impulse(Vector3.UP*jump_impulse* delta)
+	
+
 		
 	if position.y < -10:
-		get_tree().reload_current_scene()
+		Player_Variables.respawn = true
+		
+	if Player_Variables.respawn == true:
+		await get_tree().create_timer(0.2).timeout
+		print(name + " loses...")
+		score_update(-1)
+		linear_velocity = Vector3.ZERO
+		angular_velocity = Vector3.ZERO
+		global_transform.origin = respawn
+		Player_Variables.respawn = false
+		
+	
+func score_update(score: int):
+	if(name == "Player1"):
+		Player_Variables.score_values[0] += score
+	elif(name == "Player2"):
+		Player_Variables.score_values[1] += score
 
 func _on_area_3d_body_entered(body):
 	if body is RigidBody3D:
-		option_1(body)
+		option_2(body)
 
 func option_1(body):
 	var bod_vel = body.get_linear_velocity()
@@ -71,4 +94,4 @@ func option_1(body):
 	set_linear_velocity(bod_vel)
 	
 func option_2(body):
-	body.apply_central_impulse(2*get_linear_velocity())
+	body.apply_central_impulse(3*get_linear_velocity())
