@@ -1,0 +1,252 @@
+[gd_scene load_steps=26 format=3 uid="uid://bdhj2p6dyi0bx"]
+
+[ext_resource type="Script" path="res://Scripts/WebsocketMessage.gd" id="1_cp78x"]
+[ext_resource type="Script" path="res://HandleMultiplayer.gd" id="1_wiu2k"]
+[ext_resource type="PackedScene" uid="uid://bgsnbijsoxky1" path="res://player_scene.tscn" id="2_5t7wx"]
+[ext_resource type="Resource" uid="uid://dwpipl4ohty0g" path="res://Assets/Resources/Player_Resource.tres" id="2_sjhnc"]
+[ext_resource type="Script" path="res://Scripts/Platform.gd" id="4_u2urw"]
+[ext_resource type="SpriteFrames" uid="uid://bhd5n14bxvxw3" path="res://Assets/Sprites/BossDog Animated/SpriteFrames.tres" id="7_c18iq"]
+[ext_resource type="Shader" uid="uid://tjsaubktpqp2" path="res://Assets/Shaders/WaterShader.tres" id="7_o5kxu"]
+[ext_resource type="Texture2D" uid="uid://fta3mt1bp627" path="res://Assets/Textures/PureBDCraft/cracked_polished_blackstone_bricks.png" id="7_wm8ec"]
+[ext_resource type="PackedScene" uid="uid://cdydwwb4h0ybg" path="res://Assets/Models/SewerArena/Sewer.glb" id="8_im4ce"]
+[ext_resource type="Script" path="res://Scripts/SpritePlayIdle.gd" id="8_j3ady"]
+[ext_resource type="SpriteFrames" uid="uid://joic8ik8xs8r" path="res://Assets/Sprites/PipeGoo Animated/SpriteFrames.tres" id="9_sbuuf"]
+[ext_resource type="FontFile" uid="uid://bmv87t8na4wv3" path="res://Assets/Fonts/degrassi/degrassi.otf" id="11_dx6g7"]
+[ext_resource type="Script" path="res://Scripts/ScoreChecker.gd" id="11_l5t0m"]
+[ext_resource type="Script" path="res://MenuCameraMotion.gd" id="11_smmer"]
+[ext_resource type="AudioStream" uid="uid://bcirokrg88hf5" path="res://Assets/Sound/SewerJam.wav" id="13_jvitd"]
+[ext_resource type="Script" path="res://addons/nodewebsockets/websocket_client.gd" id="13_mygc7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ro6gu"]
+sky_top_color = Color(0.231373, 0.419608, 0.835294, 1)
+sky_horizon_color = Color(0.882353, 0.564706, 0.45098, 1)
+ground_bottom_color = Color(0.172549, 0.172549, 0.188235, 1)
+ground_horizon_color = Color(0.917647, 0.545098, 0.372549, 1)
+
+[sub_resource type="Sky" id="Sky_5wl66"]
+sky_material = SubResource("ProceduralSkyMaterial_ro6gu")
+
+[sub_resource type="Environment" id="Environment_jubop"]
+background_mode = 2
+sky = SubResource("Sky_5wl66")
+ambient_light_source = 3
+ambient_light_color = Color(0.929412, 0.847059, 0.968627, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sblkp"]
+height = 1.0
+radius = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hjme8"]
+albedo_color = Color(0.862745, 0.498039, 0.105882, 1)
+albedo_texture = ExtResource("7_wm8ec")
+uv1_scale = Vector3(40, 40, 40)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b7tcr"]
+material = SubResource("StandardMaterial3D_hjme8")
+top_radius = 10.0
+bottom_radius = 9.0
+height = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_la8vh"]
+render_priority = 0
+shader = ExtResource("7_o5kxu")
+shader_parameter/ColorParameter = Color(0, 0.56799, 0.221692, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fx2tm"]
+material = SubResource("ShaderMaterial_la8vh")
+size = Vector2(32, 32)
+subdivide_width = 20
+subdivide_depth = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_nb40k"]
+font = ExtResource("11_dx6g7")
+font_size = 120
+font_color = Color(0.270588, 0.929412, 0.423529, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0.862745, 0.0862745, 0.839216, 1)
+shadow_offset = Vector2(4, 4)
+
+[node name="Main" type="Node3D" groups=["Players"]]
+script = ExtResource("1_wiu2k")
+player_scene = ExtResource("2_5t7wx")
+
+[node name="Spatial" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Spatial"]
+environment = SubResource("Environment_jubop")
+
+[node name="Platform" type="StaticBody3D" parent="Spatial"]
+script = ExtResource("4_u2urw")
+Player_Variables = ExtResource("2_sjhnc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spatial/Platform"]
+shape = SubResource("CylinderShape3D_sblkp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spatial/Platform"]
+mesh = SubResource("CylinderMesh_b7tcr")
+
+[node name="Lighting" type="Node3D" parent="Spatial"]
+
+[node name="CeilingLight" type="DirectionalLight3D" parent="Spatial/Lighting"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 30, 0)
+
+[node name="ArenaLight" type="DirectionalLight3D" parent="Spatial/Lighting"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 25, 0)
+light_color = Color(0.89, 0.628933, 0.4005, 1)
+light_energy = 5.901
+
+[node name="Sprites" type="Node3D" parent="Spatial"]
+
+[node name="BossDog" type="AnimatedSprite3D" parent="Spatial/Sprites"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 13.1467, 4.30866, 0)
+pixel_size = 0.0661
+billboard = 2
+texture_filter = 0
+sprite_frames = ExtResource("7_c18iq")
+animation = &"Idle"
+frame_progress = 0.641546
+script = ExtResource("8_j3ady")
+
+[node name="PipeGoo" type="AnimatedSprite3D" parent="Spatial/Sprites"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 9.61757, -1.65699, 9.75385)
+pixel_size = 0.06
+sprite_frames = ExtResource("9_sbuuf")
+animation = &"Idle"
+script = ExtResource("8_j3ady")
+
+[node name="PipeGoo2" type="AnimatedSprite3D" parent="Spatial/Sprites"]
+transform = Transform3D(-0.681296, 0, 0.732008, 0, 1, 0, -0.732008, 0, -0.681296, 9.70048, -2.45739, -9.63891)
+pixel_size = 0.06
+sprite_frames = ExtResource("9_sbuuf")
+animation = &"Idle"
+script = ExtResource("8_j3ady")
+
+[node name="PipeGoo3" type="AnimatedSprite3D" parent="Spatial/Sprites"]
+transform = Transform3D(0.948462, 0, 0.316891, 0, 1, 0, -0.316891, 0, 0.948462, -3.60905, -1.67515, -12.6563)
+pixel_size = 0.06
+sprite_frames = ExtResource("9_sbuuf")
+animation = &"Idle"
+script = ExtResource("8_j3ady")
+
+[node name="PipeGoo4" type="AnimatedSprite3D" parent="Spatial/Sprites"]
+transform = Transform3D(-0.282592, 0, 0.959239, 0, 1, 0, -0.959239, 0, -0.282592, -12.8891, -2.58784, 4.42986)
+pixel_size = 0.06
+sprite_frames = ExtResource("9_sbuuf")
+animation = &"Idle"
+script = ExtResource("8_j3ady")
+
+[node name="Scenery" type="Node3D" parent="Spatial"]
+
+[node name="Water" type="MeshInstance3D" parent="Spatial/Scenery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+mesh = SubResource("PlaneMesh_fx2tm")
+skeleton = NodePath("../..")
+
+[node name="Sewer" parent="Spatial" instance=ExtResource("8_im4ce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 0)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_jvitd")
+autoplay = true
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://player_scene.tscn")
+spawn_path = NodePath("..")
+
+[node name="Client" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_cp78x")
+
+[node name="Websocket" type="Node" parent="Client"]
+script = ExtResource("13_mygc7")
+url_server = "ws://localhost:12000"
+
+[node name="GUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Score" type="Label" parent="GUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+script = ExtResource("11_l5t0m")
+Player_Variables = ExtResource("2_sjhnc")
+
+[node name="MainMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MainMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="MainMenu/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="MainMenu/SubViewportContainer/SubViewport"]
+fov = 100.0
+script = ExtResource("11_smmer")
+rotSpeed = 0.5
+
+[node name="MenuText" type="MarginContainer" parent="MainMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 177.5
+offset_top = 190.5
+offset_right = -177.5
+offset_bottom = -190.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/MenuText"]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="MenuLabel" type="Label" parent="MainMenu/MenuText/VBoxContainer"]
+layout_mode = 2
+text = "Sewer Jam"
+label_settings = SubResource("LabelSettings_nb40k")
+horizontal_alignment = 1
+
+[node name="Host" type="Button" parent="MainMenu/MenuText/VBoxContainer"]
+layout_mode = 2
+text = "Host"
+
+[node name="Join" type="Button" parent="MainMenu/MenuText/VBoxContainer"]
+layout_mode = 2
+text = "Join"
+
+[connection signal="text_received" from="Client/Websocket" to="Client" method="_on_websocket_text_received"]
+[connection signal="pressed" from="MainMenu/MenuText/VBoxContainer/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="MainMenu/MenuText/VBoxContainer/Join" to="." method="_on_join_pressed"]

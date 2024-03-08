@@ -10,6 +10,7 @@ extends RigidBody3D
 @export var r_contr: String
 @export var j_contr: String
 @export var Player_Variables: Resource
+
 var respawn: Vector3
 var offset: Vector3
 var forward: Vector3
@@ -66,11 +67,15 @@ func _physics_process(delta):
 
 		
 	if position.y < -10:
-		Player_Variables.respawn = true
+		if Player_Variables.respawn == false:
+			Player_Variables.score_values[0] += 1
+			Player_Variables.respawn = true
+		
 		
 	if Player_Variables.respawn == true:
 		await get_tree().create_timer(0.2).timeout
-		print(name + " loses...")
+		#print(name + " loses...")
+		
 		score_update(-1)
 		linear_velocity = Vector3.ZERO
 		angular_velocity = Vector3.ZERO

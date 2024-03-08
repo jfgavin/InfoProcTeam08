@@ -11,7 +11,7 @@ func set_init_scale():
 
 func _ready():
 	set_init_scale()
-	await get_tree().create_timer(2).timeout
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -19,9 +19,8 @@ func _process(delta):
 	if scale.x >= 0:
 			scale.x -= shrink_rate*delta
 			scale.z -= shrink_rate*delta
-	else:
-		hide()
 	
 	if Player_Variables.respawn == true:
 		set_init_scale()
+		await get_tree().create_timer(2).timeout
 
