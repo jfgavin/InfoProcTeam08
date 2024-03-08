@@ -211,23 +211,6 @@ text = "Join"
 layout_mode = 2
 text = "Customisation"
 
-[node name="Scoreboard" type="VBoxContainer" parent="Control"]
-visible = false
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 71.0
-grow_horizontal = 2
-script = ExtResource("13_x6iml")
-
-[node name="PlayerUsernames" type="HBoxContainer" parent="Control/Scoreboard"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="PlayerScores" type="HBoxContainer" parent="Control/Scoreboard"]
-layout_mode = 2
-size_flags_vertical = 3
-
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("13_jvitd")
 autoplay = true
@@ -235,6 +218,30 @@ autoplay = true
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("res://player_scene.tscn")
 spawn_path = NodePath("..")
+
+[node name="Control2" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Scoreboard" type="VBoxContainer" parent="Control2" node_paths=PackedStringArray("PlayerUsernames", "PlayerScores")]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 71.0
+grow_horizontal = 2
+script = ExtResource("13_x6iml")
+PlayerUsernames = NodePath("PlayerUsernames")
+PlayerScores = NodePath("PlayerScores")
+
+[node name="PlayerUsernames" type="HBoxContainer" parent="Control2/Scoreboard"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerScores" type="HBoxContainer" parent="Control2/Scoreboard"]
+layout_mode = 2
+size_flags_vertical = 3
 
 [connection signal="pressed" from="Control/MainMenu/VBoxContainer/Host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="Control/MainMenu/VBoxContainer/Join" to="." method="_on_join_pressed"]

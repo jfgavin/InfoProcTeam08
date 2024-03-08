@@ -1,8 +1,13 @@
 extends Node
 
-var playerCount = true
-
+# temporary vars for testing. delete in final game
+var playerLabelAdded = false
 var time_from_startup = 0
+
+var score_labels = {}
+
+@export var PlayerUsernames : HBoxContainer
+@export var PlayerScores : HBoxContainer
 
 func createLabel(labelText: String) -> Label:
 	var label = Label.new()
@@ -24,22 +29,36 @@ func createLabel(labelText: String) -> Label:
 
 func addPlayerToScoreboard(playerUsername: String):
 	# Add player title label
-	get_node("/root/Main/Control/Scoreboard/PlayerUsernames").add_child(createLabel(playerUsername))
+	
+	PlayerUsernames.add_child(createLabel(playerUsername))
 	
 	# Add player score label
-	get_node("/root/Main/Control/Scoreboard/PlayerScores").add_child(createLabel("0"))
+	var scoreLabel = createLabel("0")
+	PlayerScores.add_child(scoreLabel)
 	
-	# Update playerCount
-	playerCount = false
+	# Add score label to score_labels dictionary
+	score_labels[playerUsername] = scoreLabel
+	
+	# ----- Update playerCount
+	playerLabelAdded = true
+	
+func incrementScore(playerUsername : String):
+	var score = int(score_labels[playerUsername].text)
+	score = score + 1
+	score_labels[playerUsername].text = str(score)
 	
 func _process(delta):
 	time_from_startup += delta
 	# print(str(delta)  + "  "  + str(time_from_startup))
 	
-	if (time_from_startup < 1.5 || !playerCount):
-		return	
+	if (time_from_startup > 1.5 && !playerLabelAdded):
+		print("ADDING PLAYER TO SCOREBOARD...")
+		addPlayerToScoreboard("p")
+		print("ADDED PLAYER TO SCOREBOARD")	
+		
+	if (playerLabelAdded):
+		incrementScore("p")
 
-	print("ADDING PLAYER TO SCOREBOARD...")
-	addPlayerToScoreboard("p")
-	print("ADDED PLAYER TO SCOREBOARD")
+	
+
 	
