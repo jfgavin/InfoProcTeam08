@@ -11,6 +11,7 @@ extends RigidBody3D
 @export var j_contr: String
 @export var Player_Variables: Resource
 
+
 var respawn: Vector3
 var offset: Vector3
 var forward: Vector3
@@ -64,11 +65,11 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed(j_contr) and is_on_floor:
 		apply_central_impulse(Vector3.UP*jump_impulse* delta)
 	
-
-		
+	# Handle player death
 	if position.y < -10:
 		if Player_Variables.respawn == false:
 			Player_Variables.score_values[0] += 1
+			$"../../Scoreboard/Scoreboard".incrementScore()
 			Player_Variables.respawn = true
 		
 		

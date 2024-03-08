@@ -51,13 +51,13 @@ func _process(delta):
 	time_from_startup += delta
 	# print(str(delta)  + "  "  + str(time_from_startup))
 	
-	if (time_from_startup > 1.5 && !playerLabelAdded):
-		print("ADDING PLAYER TO SCOREBOARD...")
-		addPlayerToScoreboard("p")
-		print("ADDED PLAYER TO SCOREBOARD")	
-		
-	if (playerLabelAdded):
-		incrementScore("p")
+	#if (time_from_startup > 1.5 && !playerLabelAdded):
+		#print("ADDING PLAYER TO SCOREBOARD...")
+		#addPlayerToScoreboard("p")
+		#print("ADDED PLAYER TO SCOREBOARD")	
+		#
+	#if (playerLabelAdded):
+		#incrementScore("p")
 
 	
 
