@@ -9,11 +9,13 @@ app = FastAPI()
 
 db = init()
 
+# url:8080/add_user
 # create user
-@app.post("/add_user")
+@app.get("/add_user")
 async def add_user(req: User):
+    print("here")
     try:
-        db.add_user(req.username, req.hash_password, "test")
+        db.add_uscher(req.username, req.hash_password, "test")
         return {"created": True, "message": "success"}
     except Exception as e:
         return {"created": False, "message": "username is taken" if len(e.args) > 0 and e.args[0] == 1 else "an error occured"}
@@ -138,12 +140,14 @@ async def static_game_assets(file_path: str):
 if __name__ == "__main__":
     import uvicorn
 
+    # 18.171.135.226
+    # https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/
     # https
     # generate keys: openssl req -x509 -newkey rsa:4096 -nodes -out cert.pem -keyout key.pem -days 365
-    # uvicorn.run("main:app", ssl_keyfile="Credentials/key.pem", ssl_certfile="Credentials/cert.pem", port=8080, host='0.0.0.0', reload=True)
+    uvicorn.run("main:app", ssl_keyfile="Credentials/key.pem", ssl_certfile="Credentials/cert.pem", port=8080, host='0.0.0.0', reload=True)
     
     # http
-    uvicorn.run("main:app", port=8080, host='0.0.0.0', reload=True)
+    # uvicorn.run("main:app", port=8080, host='0.0.0.0', reload=True)
 
 
     # works with:

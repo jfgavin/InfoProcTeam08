@@ -1,9 +1,0 @@
-
-[Unit]
-Description=TCP server service
-After=multi-user.target
-[Service]
-Type=simple
-ExecStart=/usr/bin/python3 /home/ubuntu/Server/main.py
-[Install]
-WantedBy=multi-user.target

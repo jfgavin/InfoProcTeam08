@@ -1,4 +1,5 @@
 import sqlite3
+from sqlite_db import DB
 
 def create_sql_stmt(table_name, attrs: dict):
     return f'CREATE TABLE {table_name}({"".join([str(key) + " " + str(vals) + (", " if key != list(attrs.items())[-1][0] else "") for key, vals in list(attrs.items())])})'
@@ -8,28 +9,39 @@ def create_tables(db_path):
     user_attrs = {
         "username": "TEXT PRIMARY KEY",
         "hash_password": "TEXT",
-        "high_score": "INTEGER",
+        "colour": "TEXT",
+    }
+
+    filter_attrs = {
+        "username": "TEXT",
+        "tap_no": "INTEGER",
+        "tap_value": "INTEGER",
+        "PRIMARY KEY": "(username, tap_no)",
+        "FOREIGN KEY (username)": "REFERENCES Users(username)"
+    }
+
+    weak_game_attrs = {
+        "game_id": "TEXT",
+        "username": "TEXT",
+        "score": "INTEGER",
         "kills": "INTEGER",
         "deaths": "INTEGER",
-        "marble_type": "TEXT",
-        "FOREIGN KEY (marble_type)": "REFERENCES Marbles(marble_type)"
+        "PRIMARY KEY": "(game_id, username)",
+        "FOREIGN KEY (username)": "REFERENCES Users(username)",
+        "FOREIGN KEY (game_id)": "REFERENCES Games(game_id)"
     }
 
-    marble_attrs = {
-        "marble_type": "TEXT PRIMARY KEY",
-        "speed": "INTEGER",
-        "power": "INTEGER",
-        "size": "INTEGER",
-        "boost_recharge_time": "INTEGER",
-    }
-
-    db.execute(create_sql_stmt("Marbles", marble_attrs))
-    db.execute(create_sql_stmt("Users", user_attrs))
-    # print(create_sql_stmt("Marbles", marble_attrs))
-    # print(create_sql_stmt("Users", user_attrs))
-    
-
+    create_queries = [create_sql_stmt("Users", user_attrs), create_sql_stmt("Filters", filter_attrs), create_sql_stmt("Games", weak_game_attrs)]
+    for query in create_queries:
+        db.execute(query)
+    print("created tables")
     
 
 if __name__ == "__main__":
     create_tables("marble_db.db")
+    db = DB("marble_db.db")
+    file = open("TestData/user.csv")
+    data = file.read().split("\n")
+    for record in data:
+        user_r = record.split(", ")
+        db.add_user(user_r[0], user_r[1])
