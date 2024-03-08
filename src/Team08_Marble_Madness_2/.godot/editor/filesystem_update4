@@ -1,0 +1,11 @@
+res://ArenaScene.tscn
+res://Assets/Resources/Player_Resource.tres
+res://Assets/Sprites/BossDog Animated/SpriteFrames.tres
+res://Assets/Shaders/WaterShader.tres
+res://Assets/Sprites/PipeGoo Animated/SpriteFrames.tres
+res://player_scene.tscn
+res://HandleMultiplayer.gd
+res://Scripts/WebsocketMessage.gd
+res://Scripts/Player.gd
+res://Scripts/ScoreChecker.gd
+res://Scripts/GlobalVariables.gd
