@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://bdhj2p6dyi0bx"]
+[gd_scene load_steps=28 format=3 uid="uid://bdhj2p6dyi0bx"]
 
 [ext_resource type="Script" path="res://Scripts/WebsocketMessage.gd" id="1_cp78x"]
 [ext_resource type="Script" path="res://HandleMultiplayer.gd" id="1_wiu2k"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://MenuCameraMotion.gd" id="11_smmer"]
 [ext_resource type="AudioStream" uid="uid://bcirokrg88hf5" path="res://Assets/Sound/SewerJam.wav" id="13_jvitd"]
 [ext_resource type="Script" path="res://addons/nodewebsockets/websocket_client.gd" id="13_mygc7"]
+[ext_resource type="Script" path="res://Scripts/Scoreboard.gd" id="13_x6iml"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ro6gu"]
 sky_top_color = Color(0.231373, 0.419608, 0.835294, 1)
@@ -264,6 +265,34 @@ text = "Host"
 [node name="Join" type="Button" parent="MainMenu/MenuText/VBoxContainer"]
 layout_mode = 2
 text = "Join"
+
+[node name="MultiplayerSpawner2" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://player_scene.tscn")
+spawn_path = NodePath("..")
+
+[node name="Scoreboard" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Scoreboard" type="VBoxContainer" parent="Scoreboard" node_paths=PackedStringArray("PlayerUsernames", "PlayerScores")]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 71.0
+grow_horizontal = 2
+script = ExtResource("13_x6iml")
+PlayerUsernames = NodePath("PlayerUsernames")
+PlayerScores = NodePath("PlayerScores")
+
+[node name="PlayerUsernames" type="HBoxContainer" parent="Scoreboard/Scoreboard"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerScores" type="HBoxContainer" parent="Scoreboard/Scoreboard"]
+layout_mode = 2
+size_flags_vertical = 3
 
 [connection signal="text_received" from="Client/Websocket" to="Client" method="_on_websocket_text_received"]
 [connection signal="pressed" from="MainMenu/MenuText/VBoxContainer/Host" to="." method="_on_host_pressed"]
