@@ -1,11 +1,19 @@
-res://ArenaScene.tscn
-res://Assets/Resources/Player_Resource.tres
-res://Assets/Sprites/BossDog Animated/SpriteFrames.tres
+res://GD-SyncTemplates/LobbyBrowser/lobby_browser.tscn
+res://addons/GD-Sync/UI/ConfigMenu/GD-Theme.tres
+res://Environment/Water/water_mat.tres
+res://Environment/grass/grass_mat.tres
+res://Enemies/smoke_puff/smoke_ball_middle_mat.tres
+res://Player/BulletVisuals/bullet_trail_mat.tres
+res://Menus/main_menu.tscn
+res://Main.tscn
+res://Main.gd
+res://Player/ExplosionVisuals/materials/shell_mat.tres
+res://Player/ExplosionVisuals/materials/blast_mat.tres
+res://Player/ExplosionVisuals/materials/particles_mat.tres
+res://Menus/lobby.tscn
+res://Menus/lobby.gd
+res://Scenes/ArenaScene.tscn
 res://Assets/Shaders/WaterShader.tres
-res://Assets/Sprites/PipeGoo Animated/SpriteFrames.tres
-res://player_scene.tscn
-res://HandleMultiplayer.gd
-res://Scripts/WebsocketMessage.gd
+res://Scripts/AreanaMain.gd
+res://Scenes/player_scene.tscn
 res://Scripts/Player.gd
-res://Scripts/ScoreChecker.gd
-res://Scripts/GlobalVariables.gd

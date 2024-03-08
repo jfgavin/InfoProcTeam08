@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://bgsnbijsoxky1"]
+
+[ext_resource type="Script" path="res://Scripts/Player.gd" id="1_y5clf"]
+[ext_resource type="Resource" uid="uid://dwpipl4ohty0g" path="res://Assets/Resources/Player_Resource.tres" id="2_ftfln"]
+[ext_resource type="Texture2D" uid="uid://cpa3uvtym6vqb" path="res://Assets/Textures/PureBDCraft/basalt_top.png" id="3_3b7ii"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ni2ov"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_trssd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ndh1"]
+albedo_color = Color(1, 0.24554, 0.380822, 1)
+albedo_texture = ExtResource("3_3b7ii")
+normal_scale = -15.21
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fnes2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_oewki"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_73xal"]
+properties/0/path = NodePath("Player:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Player:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="PlayerScene" type="Node"]
+
+[node name="Player" type="RigidBody3D" parent="." node_paths=PackedStringArray("cam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00385284, 2.98918, 8.01347)
+physics_material_override = SubResource("PhysicsMaterial_ni2ov")
+gravity_scale = 1.5
+max_contacts_reported = 5
+contact_monitor = true
+angular_damp = 2.0
+script = ExtResource("1_y5clf")
+cam = NodePath("../Camera")
+f_contr = "move_up"
+b_contr = "move_down"
+l_contr = "move_left"
+r_contr = "move_right"
+j_contr = "jump"
+Player_Variables = ExtResource("2_ftfln")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("SphereMesh_trssd")
+surface_material_override/0 = SubResource("StandardMaterial3D_6ndh1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("SphereShape3D_fnes2")
+
+[node name="FloorCheck" type="RayCast3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.12231, 0)
+
+[node name="Area3D" type="Area3D" parent="Player"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/Area3D"]
+shape = SubResource("SphereShape3D_oewki")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 5, 14)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_73xal")
+
+[connection signal="body_entered" from="Player/Area3D" to="Player" method="_on_area_3d_body_entered"]
