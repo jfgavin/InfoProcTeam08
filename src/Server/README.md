@@ -1,6 +1,6 @@
 # API Schema
 
-### POST: /add_user
+### GET: /add_user
 
 request body:
 
@@ -118,7 +118,7 @@ response body:
 
 ## Change Colour
 
-### POST: /colour/update
+### PATCH: /colour/update
 
 request body:
 
@@ -141,7 +141,7 @@ response body:
 
 ## Change Filter Taps
 
-### POST: /filter/update
+### POST: /filter/modify
 
 request body:
 
@@ -164,7 +164,7 @@ response body:
 
 ## Get Filter Taps
 
-### POST: /filter/get
+### GET: /filter/get
 
 request body:
 
@@ -187,7 +187,7 @@ response body:
 
 ## Get User Stats
 
-### POST: /get_user_stats
+### GET: /get_user_stats
 
 request body:
 
@@ -212,7 +212,7 @@ response body:
 
 # Get all scores for a game
 
-### POST: /game/all_scores/<game_id>
+### GET: /game/all_scores/<game_id>
 
 request body: none
 

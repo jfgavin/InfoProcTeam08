@@ -170,10 +170,10 @@ if __name__ == "__main__":
     # https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/
     # https
     # generate keys: openssl req -x509 -newkey rsa:4096 -nodes -out cert.pem -keyout key.pem -days 365
-    # uvicorn.run("main:app", ssl_keyfile="Credentials/key.pem", ssl_certfile="Credentials/cert.pem", port=8080, host='0.0.0.0', reload=True)
+    uvicorn.run("main:app", ssl_keyfile="Credentials/key.pem", ssl_certfile="Credentials/cert.pem", port=8080, host='0.0.0.0', reload=True)
     
     # http
-    uvicorn.run("main:app", port=8080, host='0.0.0.0', reload=True)
+    # uvicorn.run("main:app", port=8080, host='0.0.0.0', reload=True)
 
 
     # works with:
