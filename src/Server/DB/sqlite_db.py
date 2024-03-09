@@ -39,7 +39,7 @@ class DB:
     def get_user_stats(self, username):
         query = f"SELECT MAX(score), SUM(kills), SUM(deaths) FROM Games WHERE username = '{username}'"
         res = self.cur.execute(query)
-        return res.fetchall()
+        return [item for item in res.fetchall()[0]]
     
     def create_match(self, username):
         game_id = str(int(time.time()))
@@ -75,9 +75,14 @@ class DB:
         data = self.cur.execute(query).fetchall()
         return [val for i, val in data]
     
-
-        
+    def get_game_scores(self, game_id):
+        query = f"SELECT score FROM Games WHERE game_id = '{game_id}'"
+        data = self.cur.execute(query).fetchall()
+        return [data[0][0], data[1][0]]
+    
+def init():
+    return DB("marble_db.db")   
 
 if __name__ == "__main__":
     test = DB("marble_db.db")
-    print(test.get_taps("Jay"))
+    print(test.get_user_stats("Jay"))

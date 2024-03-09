@@ -15,7 +15,7 @@ def create_tables(db_path):
     filter_attrs = {
         "username": "TEXT",
         "tap_no": "INTEGER",
-        "tap_value": "INTEGER",
+        "tap_value": "REAL",
         "PRIMARY KEY": "(username, tap_no)",
         "FOREIGN KEY (username)": "REFERENCES Users(username)"
     }
