@@ -27,6 +27,7 @@ func host_changed(is_host : bool, _new_host_id : int):
 	%Waiting.visible = !is_host
 
 func client_joined(client_id : int):
+
 #	If a player joins display their username and color
 	var label : Label = Label.new()
 	label.name = str(client_id)
@@ -42,6 +43,7 @@ func client_joined(client_id : int):
 	%PlayerCount.text = str(GDSync.get_lobby_player_count())+"/"+str(GDSync.get_lobby_player_limit())
 
 func client_left(client_id : int):
+
 #	Remove the client that left from the list
 	if %PlayerList.has_node(str(client_id)):
 		%PlayerList.get_node(str(client_id)).queue_free()
@@ -53,6 +55,8 @@ func _on_start_pressed():
 #	Close the lobby so that no new players can join
 	GDSync.close_lobby()
 	
+#	Sets lobby tag with array of all player IDs	- used for respawns
+
 #	Call the "switch_scene" function on all other clients in the lobby
 	GDSync.call_func(switch_scene)
 	

@@ -148,15 +148,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 0)
 stream = ExtResource("11_wufxi")
 autoplay = true
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
-spawn_path = NodePath("..")
-
 [node name="Client" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("12_ghylp")
+Player_Variables = ExtResource("4_eufc3")
 
 [node name="Websocket" type="Node" parent="Client"]
 script = ExtResource("13_5el4x")
@@ -187,6 +185,5 @@ layout_mode = 2
 label_settings = SubResource("LabelSettings_81qj6")
 horizontal_alignment = 1
 script = ExtResource("15_6h336")
-Player_Variables = ExtResource("4_eufc3")
 
 [connection signal="text_received" from="Client/Websocket" to="Client" method="_on_websocket_text_received"]
