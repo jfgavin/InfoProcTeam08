@@ -1,0 +1,127 @@
+[gd_scene load_steps=12 format=3 uid="uid://nrpuk1e1cd3i"]
+
+[ext_resource type="Theme" uid="uid://djo6l6320888f" path="res://Assets/Themes/GrandStylusTheme.tres" id="1_1vo02"]
+[ext_resource type="Script" path="res://Menus/colour_menu.gd" id="1_l4no2"]
+[ext_resource type="Shader" path="res://Assets/Shaders/ColourCustomizerView.gdshader" id="3_3y4it"]
+[ext_resource type="Script" path="res://Scripts/PlayerCustomiser.gd" id="4_knj17"]
+[ext_resource type="Texture2D" uid="uid://cpa3uvtym6vqb" path="res://Assets/Textures/PureBDCraft/basalt_top.png" id="5_ikifg"]
+[ext_resource type="Script" path="res://Scripts/WebsocketColour.gd" id="6_ey7op"]
+[ext_resource type="Script" path="res://addons/nodewebsockets/websocket_client.gd" id="7_pisb6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0i64q"]
+shader = ExtResource("3_3y4it")
+shader_parameter/radius = 0.33
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ndh1"]
+albedo_texture = ExtResource("5_ikifg")
+normal_scale = -15.21
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="SphereMesh" id="SphereMesh_djbtb"]
+material = SubResource("StandardMaterial3D_6ndh1")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_a0few"]
+
+[node name="ColourMenu" type="Control" node_paths=PackedStringArray("PlayerMesh")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l4no2")
+PlayerMesh = NodePath("PanelContainer/SubViewportContainer/SubViewport/Player/PlayerMesh")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Color"
+horizontal_alignment = 1
+
+[node name="Color" type="ColorPicker" parent="PanelContainer/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+edit_alpha = false
+picker_shape = 2
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="Spacer1" type="Control" parent="PanelContainer/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Continue" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 75)
+layout_mode = 2
+theme = ExtResource("1_1vo02")
+text = "CONTINUE"
+
+[node name="Back" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 75)
+layout_mode = 2
+theme = ExtResource("1_1vo02")
+text = "BACK"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="PanelContainer"]
+material = SubResource("ShaderMaterial_0i64q")
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/SubViewportContainer"]
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Player" type="RigidBody3D" parent="PanelContainer/SubViewportContainer/SubViewport"]
+gravity_scale = 0.0
+max_contacts_reported = 5
+contact_monitor = true
+angular_damp = 2.0
+script = ExtResource("4_knj17")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="PanelContainer/SubViewportContainer/SubViewport/Player"]
+mesh = SubResource("SphereMesh_djbtb")
+
+[node name="PlayerCollider" type="CollisionShape3D" parent="PanelContainer/SubViewportContainer/SubViewport/Player"]
+shape = SubResource("SphereShape3D_a0few")
+
+[node name="Camera" type="Camera3D" parent="PanelContainer/SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="PanelContainer/SubViewportContainer/SubViewport"]
+transform = Transform3D(0.894529, -0.292876, -0.3377, 0.44701, 0.586086, 0.675785, 0, -0.755465, 0.655189, 0, 2.26124, 0)
+
+[node name="CircleView" type="Sprite3D" parent="PanelContainer/SubViewportContainer/SubViewport"]
+
+[node name="Client" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ey7op")
+
+[node name="Websocket" type="Node" parent="Client"]
+script = ExtResource("7_pisb6")
+url_server = "ws://localhost:12000"
+
+[connection signal="set_colour" from="." to="Client" method="_on_colour_menu_set_colour"]
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

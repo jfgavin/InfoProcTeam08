@@ -1,0 +1,87 @@
+[gd_scene load_steps=12 format=3 uid="uid://bgsnbijsoxky1"]
+
+[ext_resource type="Script" path="res://Scripts/Player.gd" id="1_y5clf"]
+[ext_resource type="Resource" uid="uid://dwpipl4ohty0g" path="res://Assets/Resources/Player_Resource.tres" id="2_ftfln"]
+[ext_resource type="Texture2D" uid="uid://cpa3uvtym6vqb" path="res://Assets/Textures/PureBDCraft/basalt_top.png" id="3_3b7ii"]
+[ext_resource type="Script" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="4_fehmt"]
+[ext_resource type="Script" path="res://Scripts/WebsocketPlayer.gd" id="5_m8sqs"]
+[ext_resource type="Script" path="res://addons/nodewebsockets/websocket_client.gd" id="6_drawu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ni2ov"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vm2fy"]
+albedo_texture = ExtResource("3_3b7ii")
+normal_scale = -15.21
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="SphereMesh" id="SphereMesh_trssd"]
+material = SubResource("StandardMaterial3D_vm2fy")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fnes2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_oewki"]
+
+[node name="PlayerScene" type="Node"]
+
+[node name="Player" type="RigidBody3D" parent="." node_paths=PackedStringArray("cam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 8)
+physics_material_override = SubResource("PhysicsMaterial_ni2ov")
+gravity_scale = 1.5
+max_contacts_reported = 5
+contact_monitor = true
+angular_damp = 2.0
+script = ExtResource("1_y5clf")
+cam = NodePath("../Camera")
+f_contr = "move_up"
+b_contr = "move_down"
+l_contr = "move_left"
+r_contr = "move_right"
+j_contr = "jump"
+Player_Variables = ExtResource("2_ftfln")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("SphereMesh_trssd")
+
+[node name="PlayerCollider" type="CollisionShape3D" parent="Player"]
+shape = SubResource("SphereShape3D_fnes2")
+
+[node name="FloorCheck" type="RayCast3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.547941, 0)
+
+[node name="Area3D" type="Area3D" parent="Player"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/Area3D"]
+shape = SubResource("SphereShape3D_oewki")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 5, 14)
+
+[node name="PropertySynchronizer" type="Node" parent="."]
+script = ExtResource("4_fehmt")
+node_path = NodePath("../Player")
+property_name = "position"
+interpolated = false
+interpolation_speed = 1.0
+
+[node name="PropertySynchronizer2" type="Node" parent="."]
+script = ExtResource("4_fehmt")
+node_path = NodePath("../Player")
+property_name = "basis"
+interpolated = false
+interpolation_speed = 1.0
+
+[node name="Client" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_m8sqs")
+Player_Variables = ExtResource("2_ftfln")
+
+[node name="Websocket" type="Node" parent="Client"]
+script = ExtResource("6_drawu")
+url_server = "ws://localhost:12000"
+
+[connection signal="body_entered" from="Player/Area3D" to="Player" method="_on_area_3d_body_entered"]
+[connection signal="received_controls" from="Client" to="Player" method="_on_client_received_controls"]
+[connection signal="text_received" from="Client/Websocket" to="Client" method="_on_websocket_text_received"]
