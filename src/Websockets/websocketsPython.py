@@ -34,7 +34,7 @@ async def parse_command(s, websocket):
     if len(cm) < 0:
         raise Exception("not enough arguements")
     elif cm[0] == "auth":
-        await auth(cm[1], cm[2], cm[3], websocket)
+        await auth(cm[1], cm[2], websocket)
     elif cm[0] == "colourset":
         await change_colour(cm[1], cm[2])
 
@@ -94,9 +94,9 @@ async def recv(websocket):
 #         print(f"Error: Request failed with status code {response.status_code}")
 
 
-async def auth(username, password, colour, websocket):
+async def auth(username, password, websocket):
     url = f"{TLD}/auth"
-    jsonbody = {"username": username, "password": password, "colour": colour}
+    jsonbody = {"username": username, "password": password}
     response = requests.post(url, verify=False, json=jsonbody)
     if response.status_code == 200:
         print(response)
