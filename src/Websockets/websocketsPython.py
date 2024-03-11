@@ -97,9 +97,9 @@ async def auth(username, password, colour, websocket):
         data = response.json()
         print(json.dumps(data, indent=4))
         print(data)
-        if data["status"] == "success" and data["auth"] == True:
+        if data["status"] == "success" and data["auth"] == True and "colour" in data:
             # print("here")
-            await websocket.send("true")
+            await websocket.send(data["colour"])
         else:
             await websocket.send("false")
 
