@@ -35,6 +35,8 @@ async def parse_command(s, websocket):
         raise Exception("not enough arguements")
     elif cm[0] == "auth":
         await auth(cm[1], cm[2], cm[3], websocket)
+    elif cm[0] == "colourset":
+        await change_colour(cm[1], cm[2])
 
 async def recv(websocket):
     while True:
@@ -149,18 +151,18 @@ async def auth(username, password, colour, websocket):
 #         print(f"Error: Request failed with status code {response.status_code}")
 
 
-# def change_colour(username, colour):
-#     url = (
-#         f"{TLD}/colour/update"
-#     )
-#     jsonbody = {"username": username, "colour": colour}
-#     response = requests.patch(url, verify=False, json=jsonbody)
-#     if response.status_code == 200:
-#         print(response)
-#         data = response.json()
-#         print(json.dumps(data, indent=4))
-#     else:
-#         print(f"Error: Request failed with status code {response.status_code}")
+async def change_colour(username, colour):
+    url = (
+        f"{TLD}/colour/update"
+    )
+    jsonbody = {"username": username, "colour": colour}
+    response = requests.patch(url, verify=False, json=jsonbody)
+    if response.status_code == 200:
+        print(response)
+        data = response.json()
+        print(json.dumps(data, indent=4))
+    else:
+        print(f"Error: Request failed with status code {response.status_code}")
 
 
 # def change_filter(username, taps):
