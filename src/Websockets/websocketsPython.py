@@ -8,6 +8,7 @@ from time import sleep
 
 TLD = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080"
 
+filter_taps = []
 # x, y, button, switch = 0, 0, 0, 0
 # try:
 #     ju = intel_jtag_uart.intel_jtag_uart()
@@ -68,18 +69,22 @@ async def recv(websocket):
 #         print(f"Error: Request failed with status code {response.status_code}")
 
 
-# def tappedmf(usernamem):
-#     url = f"{TLD}/filter/get"
-#     jsonbody = {"username": username}
-#     response = requests.get(url, verify=False, json=jsonbody)
-#     if response.status_code == 200:
-#         print(response)
-#         data = response.json()
-#         data_dict = json.load(data)
-#         ju.write(str(("N", "N", data_dict["taps"][0], data_dict["taps"][1])).encode())
-#         print(json.dumps(data, indent=4))
-#     else:
-#         print(f"Error: Request failed with status code {response.status_code}")
+def get_filter(username):
+    url = f"{TLD}/filter/get"
+    jsonbody = {"username": username}
+    response = requests.get(url, verify=False, json=jsonbody)
+    if response.status_code == 200:
+        print(response)
+        data = response.json()
+        if "taps" in data:
+            filter_taps = data["taps"]
+        else:
+            raise Exception("failed to get taps")
+        print(data)
+        # ju.write(str(("N", "N", data_dict["taps"][0], data_dict["taps"][1])).encode())
+        print(json.dumps(data, indent=4))
+    else:
+        print(f"Error: Request failed with status code {response.status_code}")
 
 
 # def add_user(username, password):
@@ -95,6 +100,8 @@ async def recv(websocket):
 
 
 async def auth(username, password, websocket):
+    if username == "UnknownUsername" or password == "UnknownPassword":
+        raise Exception(1)
     url = f"{TLD}/auth"
     jsonbody = {"username": username, "password": password}
     response = requests.post(url, verify=False, json=jsonbody)
@@ -107,10 +114,11 @@ async def auth(username, password, websocket):
             # print("here")
             await websocket.send(data["colour"])
         else:
-            await websocket.send("false")
+            raise Exception(1)
 
     else:
         print(f"Error: Request failed with status code {response.status_code}")
+        await websocket.send("false")
 
 
 # def create_game(username):
@@ -194,10 +202,13 @@ async def handler(websocket, path):
        connected.remove(websocket)
 
 
-start_server = websockets.serve(handler, "localhost", 12000)
 
-asyncio.get_event_loop().run_until_complete(start_server)
-asyncio.get_event_loop().run_forever()
 
 # game id
 # score
+
+if __name__ == "__main__":
+    # start_server = websockets.serve(handler, "localhost", 12000)
+    # asyncio.get_event_loop().run_until_complete(start_server)
+    # asyncio.get_event_loop().run_forever()
+    get_filter("Jay")
