@@ -1,7 +1,0 @@
-res://Scenes/player_scene.tscn
-res://addons/GD-Sync/UI/ConfigMenu/GD-Theme.tres
-res://Scripts/WebsocketMessage.gd
-res://Assets/Shaders/WaterShader.tres
-res://Assets/Shaders/ColourCustomizerView.gdshader
-res://Scripts/Player.gd
-res://Scenes/ArenaScene.tscn
