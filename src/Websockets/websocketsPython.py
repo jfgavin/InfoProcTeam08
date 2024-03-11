@@ -7,6 +7,8 @@ import random
 from time import sleep
 import intel_jtag_uart
 
+TLD = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080"
+
 x, y, z = 0, 0, 0
 try:
     ju = intel_jtag_uart.intel_jtag_uart()
@@ -43,7 +45,7 @@ async def recv(websocket):
 
 
 def score_req(game_id):
-    url = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/game/all_scores/{game_id}"
+    url = f"{TLD}/game/all_scores/{game_id}"
     response = requests.get(url, verify=False)
     if response.status_code == 200:
         print(response)
@@ -54,7 +56,7 @@ def score_req(game_id):
 
 
 def tappedmf(username):
-    url = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/filter/get"
+    url = f"{TLD}/filter/get"
     jsonbody = {"username": username}
     response = requests.get(url, verify=False, json=jsonbody)
     if response.status_code == 200:
@@ -66,7 +68,7 @@ def tappedmf(username):
 
 
 def add_user(username, password):
-    url = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/add_user"
+    url = f"{TLD}/add_user"
     jsonbody = {"username": username, "password": password}
     response = requests.get(url, verify=False, json=jsonbody)
     if response.status_code == 200:
@@ -78,7 +80,7 @@ def add_user(username, password):
 
 
 def auth(username, password):
-    url = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/auth"
+    url = f"{TLD}/auth"
     jsonbody = {"username": username, "password": password}
     response = requests.post(url, verify=False, json=jsonbody)
     if response.status_code == 200:
@@ -90,7 +92,7 @@ def auth(username, password):
 
 
 def create_game(username):
-    url = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/game/create"
+    url = f"{TLD}/game/create"
     jsonbody = {"username": username}
     response = requests.post(url, verify=False, json=jsonbody)
     if response.status_code == 200:
@@ -102,7 +104,7 @@ def create_game(username):
 
 
 def add_user_game(username, game_id):
-    url = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/game/add"
+    url = f"{TLD}/game/add"
     jsonbody = {"username": username, "game_id": game_id}
     response = requests.post(url, verify=False, json=jsonbody)
     if response.status_code == 200:
@@ -114,7 +116,7 @@ def add_user_game(username, game_id):
 
 
 def change_score(username, game_id, score, kills, deaths):
-    url = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/game/update"
+    url = f"{TLD}/game/update"
     jsonbody = {
         "username": username,
         "game_id": game_id,
@@ -133,7 +135,7 @@ def change_score(username, game_id, score, kills, deaths):
 
 def change_colour(username, colour):
     url = (
-        "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/colour/update"
+        f"{TLD}/colour/update"
     )
     jsonbody = {"username": username, "colour": colour}
     response = requests.patch(url, verify=False, json=jsonbody)
@@ -147,7 +149,7 @@ def change_colour(username, colour):
 
 def change_filter(username, taps):
     url = (
-        "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/filter/modify"
+        f"{TLD}/filter/modify"
     )
     jsonbody = {"username": username, "taps": taps}
     response = requests.patch(url, verify=False, json=jsonbody)
