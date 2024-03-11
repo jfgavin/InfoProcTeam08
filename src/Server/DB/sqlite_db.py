@@ -30,6 +30,11 @@ class DB:
         for i in range(3):
             self.add_tap(username, i, 0.5)
         return True
+    
+    def get_colour(self, username):
+        query = f"SELECT colour FROM Users WHERE username = '{username}'"
+        res = self.cur.execute(query)
+        return res[0][0]
 
     def add_tap(self, username, tap_no, tap_val):
         query = f"INSERT INTO Filters VALUES ('{username}', {tap_no}, {tap_val})"

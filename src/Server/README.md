@@ -116,6 +116,29 @@ response body:
 
 ---
 
+## Get Colour
+
+### GET: /colour/update
+
+request body:
+
+```json
+{
+	"username": <string>,
+}
+```
+
+response body:
+
+```json
+{
+	"status": "success" or "failed",
+	"colour": <string>
+}
+```
+
+---
+
 ## Change Colour
 
 ### PATCH: /colour/update

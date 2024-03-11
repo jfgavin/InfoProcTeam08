@@ -17,7 +17,7 @@ db = init()
 #     print("here")
 #     try:
 #         db.add_uscher(req.username, req.hash_password, "test")
-#         return {"status": "success"}
+#         return {**SUCC_MESS}
 #     except Exception as e:
 #         return FAIL_MESS
 
@@ -25,7 +25,7 @@ db = init()
 async def auth_user(req: User):
     try:
         res = db.auth(req.username, req.password, req.colour)
-        return {"status": "success", "auth": res}
+        return {**SUCC_MESS, "auth": res}
     except Exception as e:
         return {**FAIL_MESS, "auth": False}
     
@@ -42,6 +42,17 @@ async def get_user_data(req: UserName):
             "score": data[0],
             "kills": data[1],
             "deaths": data[2]
+        }
+    except:
+        return FAIL_MESS
+    
+@app.get("/colour/get")
+async def get_colour(req: UserName):
+    try:
+        colour = db.get_colour(req.username)
+        return {
+            **SUCC_MESS,
+            "colour": colour
         }
     except:
         return FAIL_MESS
@@ -76,7 +87,7 @@ async def add_to_game(req: GameAdd):
 async def update_game_data(req: GameChange):
     try:
         db.change_game_data(req.game_id, req.username, req.score, req.kills, req.deaths)
-        return {"status": "success"}
+        return {**SUCC_MESS}
     except:
         return FAIL_MESS
 
@@ -86,7 +97,7 @@ async def get_all_scores(game_id: str):
     try:
         data = db.get_game_scores(game_id)
         return {
-            "status": "success",
+            **SUCC_MESS,
             "score1": data[0],
             "score2": data[1]
         }
@@ -102,7 +113,7 @@ async def get_filter_values(req: UserName):
         if len(data) == 0:
             raise Exception(1)
         return {
-            "status": "success",
+            **SUCC_MESS,
             "taps": data
         }
     except:
@@ -112,31 +123,31 @@ async def get_filter_values(req: UserName):
 async def modify_filter_vals(req: FilterChange):
     try:
         db.change_filter_vals(req.username, req.taps)
-        return {"status": "success"}
+        return {**SUCC_MESS}
     except:
         return FAIL_MESS
 
 
 
-conns = {}
+# conns = {}
 
-@app.websocket("/game/{username}")
-async def sync_game_data(username: str, websocket: WebSocket):
-    await websocket.accept()
-    conns[username] = websocket
+# @app.websocket("/game/{username}")
+# async def sync_game_data(username: str, websocket: WebSocket):
+#     await websocket.accept()
+#     conns[username] = websocket
 
-    try:
-        while True:
-            res = await websocket.receive_json()
-            for user, user_ws in list(conns.items()):
-                if user != username:
-                    await user_ws.send_json({
-                       "username": username,
-                       "position": res["message"]
-                   })
-    except:
-        del conns[username]
-        websocket.close()
+#     try:
+#         while True:
+#             res = await websocket.receive_json()
+#             for user, user_ws in list(conns.items()):
+#                 if user != username:
+#                     await user_ws.send_json({
+#                        "username": username,
+#                        "position": res["message"]
+#                    })
+#     except:
+#         del conns[username]
+#         websocket.close()
 
 def custom_headers():
     headers = {"Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp"}

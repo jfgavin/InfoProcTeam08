@@ -44,4 +44,4 @@ if __name__ == "__main__":
     data = file.read().split("\n")
     for record in data:
         user_r = record.split(", ")
-        db.add_user(user_r[0], user_r[1])
+        db.auth(user_r[0], user_r[1], user_r[2])
