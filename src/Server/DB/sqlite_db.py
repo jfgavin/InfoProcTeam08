@@ -16,12 +16,17 @@ class DB:
     def auth(self, username, hp, colour):
         query = f"SELECT * FROM Users WHERE username = '{username}'"
         res = self.cur.execute(query).fetchall()
+        print("here")
         if len(res) > 0:
-            if self.get_usr_password(username) == hp:
+            dbhp = self.get_usr_password(username)
+            print(hp)
+            print(dbhp)
+            if dbhp == hp:
+                print("here")
                 return True
             else:
                 return False
-            
+        print("here")
         query = f"INSERT INTO Users VALUES ('{username}', '{hp}', '{colour}')"
         self.cur.execute(query)
         # add the default coefficent values
@@ -31,7 +36,7 @@ class DB:
     
     def get_colour(self, username):
         query = f"SELECT colour FROM Users WHERE username = '{username}'"
-        res = self.cur.execute(query)
+        res = self.cur.execute(query).fetchall()
         return res[0][0]
 
     def add_tap(self, username, tap_no, tap_val):
@@ -41,7 +46,9 @@ class DB:
 
     def get_usr_password(self, username):
         query = f"SELECT hash_password FROM Users WHERE username = '{username}'"
+        print("here2")
         res = self.cur.execute(query)
+        print("here1")
         return res.fetchall()[0][0]
 
     def change_colour(self, username, colour):

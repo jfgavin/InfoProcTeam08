@@ -3,7 +3,6 @@ from typing import List
 class User(BaseModel):
     username: str
     password: str
-    colour: str
 
 class Colour(BaseModel):
    username: str

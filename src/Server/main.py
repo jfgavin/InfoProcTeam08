@@ -23,9 +23,9 @@ db = init()
 
 @app.post("/auth")
 async def auth_user(req: User):
-    colour = "ffffff"
+    colour = "ffffffff"
     try:
-        res = db.auth(req.username, req.password, req.colour)
+        res = db.auth(req.username, req.password, colour)
         if res == True:
             colour = db.get_colour(req.username)
         return {**SUCC_MESS, "auth": res, "colour": colour}
