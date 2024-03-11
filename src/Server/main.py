@@ -23,11 +23,14 @@ db = init()
 
 @app.post("/auth")
 async def auth_user(req: User):
+    colour = "ffffff"
     try:
         res = db.auth(req.username, req.password, req.colour)
-        return {**SUCC_MESS, "auth": res}
+        if res == True:
+            colour = db.get_colour(req.username)
+        return {**SUCC_MESS, "auth": res, "colour": colour}
     except Exception as e:
-        return {**FAIL_MESS, "auth": False}
+        return {**FAIL_MESS, "auth": False, "colour": colour}
     
 @app.get("test")
 def test():

@@ -14,8 +14,6 @@ class DB:
     #     else:
     #         return False
     def auth(self, username, hp, colour):
-        # insert into user table
-        # default color = red
         query = f"SELECT * FROM Users WHERE username = '{username}'"
         res = self.cur.execute(query).fetchall()
         if len(res) > 0:
