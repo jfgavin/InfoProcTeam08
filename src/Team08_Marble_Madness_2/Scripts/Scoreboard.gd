@@ -6,8 +6,20 @@ var time_from_startup = 0
 
 var score_labels = {}
 
+var client_ids: Array
+var client_usernames: Array
+
 @export var PlayerUsernames : HBoxContainer
 @export var PlayerScores : HBoxContainer
+
+func _ready():
+	# Get all client IDs and put in client_ids
+	client_ids = GDSync.get_all_clients()
+	
+	# Get all usernames and place them in client_usernames
+	for _i in client_ids:
+		client_usernames.append(GDSync.get_player_data(client_ids[_i], "Username", "USERNAME NOT FOUND"))
+		
 
 func createLabel(labelText: String) -> Label:
 	var label = Label.new()
@@ -42,23 +54,12 @@ func addPlayerToScoreboard(playerUsername: String):
 	# ----- Update playerCount
 	playerLabelAdded = true
 	
-func incrementScore(playerUsername : String):
-	var score = int(score_labels[playerUsername].text)
-	score = score + 1
+func setScore(playerUsername : String, score : int):
 	score_labels[playerUsername].text = str(score)
 	
 func _process(delta):
-	time_from_startup += delta
-	# print(str(delta)  + "  "  + str(time_from_startup))
-	
-	#if (time_from_startup > 1.5 && !playerLabelAdded):
-		#print("ADDING PLAYER TO SCOREBOARD...")
-		#addPlayerToScoreboard("p")
-		#print("ADDED PLAYER TO SCOREBOARD")	
-		#
-	#if (playerLabelAdded):
-		#incrementScore("p")
-
-	
-
-	
+	# Get each score from server and update scoreboard text accordingly
+	for _i in client_ids:
+		var score = GDSync.get_player_data(client_ids[_i], "Score", "SCORE NOT FOUND")
+		setScore(client_usernames[_i], score)
+		
