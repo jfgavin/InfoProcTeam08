@@ -61,7 +61,7 @@ async def recv(websocket):
 #         print(response)
 #         data = response.json()
 #         data_dict = json.load(data)
-#         ju.write(str(data_dict["score1"], data_dict["score2"], 0, 0).encode())
+#         ju.write(str((data_dict["score1"], data_dict["score2"], 0, 0)).encode())
 #         print(json.dumps(data, indent=4))
 
 #     else:
@@ -76,7 +76,7 @@ async def recv(websocket):
 #         print(response)
 #         data = response.json()
 #         data_dict = json.load(data)
-#         ju.write(str("N", "N", data_dict["taps"][0], data_dict["taps"][1]).encode())
+#         ju.write(str(("N", "N", data_dict["taps"][0], data_dict["taps"][1])).encode())
 #         print(json.dumps(data, indent=4))
 #     else:
 #         print(f"Error: Request failed with status code {response.status_code}")
