@@ -8,7 +8,7 @@ from time import sleep
 
 TLD = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080"
 
-# x, y, z = 0, 0, 0
+# x, y, button, switch = 0, 0, 0, 0
 # try:
 #     ju = intel_jtag_uart.intel_jtag_uart()
 # except Exception as e:
@@ -54,25 +54,29 @@ async def recv(websocket):
         # change_colour(username, colour)
         # change_filter(username, taps)
 
-
 # def score_req(game_id):
 #     url = f"{TLD}/game/all_scores/{game_id}"
 #     response = requests.get(url, verify=False)
 #     if response.status_code == 200:
 #         print(response)
 #         data = response.json()
+#         data_dict = json.load(data)
+#         ju.write(str(data_dict["score1"], data_dict["score2"], 0, 0).encode())
 #         print(json.dumps(data, indent=4))
+
 #     else:
 #         print(f"Error: Request failed with status code {response.status_code}")
 
 
-# def tappedmf(username):
+# def tappedmf(usernamem):
 #     url = f"{TLD}/filter/get"
 #     jsonbody = {"username": username}
 #     response = requests.get(url, verify=False, json=jsonbody)
 #     if response.status_code == 200:
 #         print(response)
 #         data = response.json()
+#         data_dict = json.load(data)
+#         ju.write(str("N", "N", data_dict["taps"][0], data_dict["taps"][1]).encode())
 #         print(json.dumps(data, indent=4))
 #     else:
 #         print(f"Error: Request failed with status code {response.status_code}")
