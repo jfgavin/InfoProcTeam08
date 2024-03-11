@@ -167,7 +167,7 @@ async def handler(websocket, path):
     try:
         await asyncio.gather(FPGAdata(websocket), recv(websocket))
     finally:
-        connected.remove(websocket)
+       connected.remove(websocket)
 
 
 start_server = websockets.serve(handler, "localhost", 12000)

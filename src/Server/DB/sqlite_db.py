@@ -6,20 +6,30 @@ class DB:
         self.db = sqlite3.connect(db_conn_str)
         self.cur = self.db.cursor()
     
-    def add_user(self, username, hp):
-        # check if user exists
-        query = f"SELECT * FROM Users WHERE username = '{username}'"
-        res = self.cur.execute(query).fetchall()
-        # print(res)
-        if len(res) > 0:
-            raise Exception(1)
+    # def check_user_exists(self, username, password):
+    #     query = f"SELECT * FROM Users WHERE username = '{username}'"
+    #     res = self.cur.execute(query).fetchall()
+    #     if len(res) > 0:
+    #         return True
+    #     else:
+    #         return False
+    def auth(self, username, hp, colour):
         # insert into user table
         # default color = red
-        query = f"INSERT INTO Users VALUES ('{username}', '{hp}', 'red')"
+        query = f"SELECT * FROM Users WHERE username = '{username}'"
+        res = self.cur.execute(query).fetchall()
+        if len(res) > 0:
+            if self.get_usr_password(username) == hp:
+                return True
+            else:
+                return False
+            
+        query = f"INSERT INTO Users VALUES ('{username}', '{hp}', '{colour}')"
         self.cur.execute(query)
         # add the default coefficent values
-        for i in range(2):
+        for i in range(3):
             self.add_tap(username, i, 0.5)
+        return True
 
     def add_tap(self, username, tap_no, tap_val):
         query = f"INSERT INTO Filters VALUES ('{username}', {tap_no}, {tap_val})"
@@ -29,7 +39,7 @@ class DB:
     def get_usr_password(self, username):
         query = f"SELECT hash_password FROM Users WHERE username = '{username}'"
         res = self.cur.execute(query)
-        return res.fetchall()
+        return res.fetchall()[0][0]
 
     def change_colour(self, username, colour):
         query = f"UPDATE Users SET colour = '{colour}' WHERE username = '{username}'"

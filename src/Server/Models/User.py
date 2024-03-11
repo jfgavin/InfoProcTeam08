@@ -2,7 +2,8 @@ from pydantic import BaseModel
 from typing import List
 class User(BaseModel):
     username: str
-    hash_password: str
+    password: str
+    colour: int
 
 class Colour(BaseModel):
    username: str

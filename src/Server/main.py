@@ -12,25 +12,26 @@ app = FastAPI()
 db = init()
 
 # user endpoints
-@app.get("/add_user")
-async def add_user(req: User):
-    print("here")
-    try:
-        db.add_uscher(req.username, req.hash_password, "test")
-        return {"status": "success"}
-    except Exception as e:
-        return FAIL_MESS
+# @app.get("/add_user")
+# async def add_user(req: User):
+#     print("here")
+#     try:
+#         db.add_uscher(req.username, req.hash_password, "test")
+#         return {"status": "success"}
+#     except Exception as e:
+#         return FAIL_MESS
 
 @app.post("/auth")
 async def auth_user(req: User):
     try:
-        res = db.get_usr_password(req.username)
-        if len(res) > 0 and res[0][0] == req.hash_password:
-            return {"status": "success", "auth": True}
-        else:
-            raise Exception(1)
+        res = db.auth(req.username, req.password, req.colour)
+        return {"status": "success", "auth": res}
     except Exception as e:
-        return FAIL_MESS
+        return {**FAIL_MESS, "auth": False}
+    
+@app.get("test")
+def test():
+    return "test"
 
 @app.get("/get_user_stats")
 async def get_user_data(req: UserName):
