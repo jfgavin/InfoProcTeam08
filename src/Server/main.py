@@ -73,8 +73,8 @@ async def change_colour(req: Colour):
 @app.post("/game/create")
 async def create_game(req: UserName):
     try:
-        db.create_match(req.username)
-        return SUCC_MESS
+        res = db.create_match(req.username)
+        return {**SUCC_MESS, "game_id": res}
     except:
         return FAIL_MESS
 
@@ -83,7 +83,8 @@ async def add_to_game(req: GameAdd):
     try:
         db.add_player_to_match(req.game_id, req.username)
         return SUCC_MESS
-    except:
+    except Exception as e:
+        print(e)
         return FAIL_MESS
 
 @app.patch("/game/update")

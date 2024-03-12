@@ -7,7 +7,9 @@
 </head>
 <body>
     <h1>Live Data Stream</h1>
-    <button onclick="buttonClick()">Send</button>
+    <button onclick="buttonClick()">aurh</button>
+    <button onclick="buttonClick1()">score</button>
+    <button onclick="buttonClick2()">game</button>
     <div id="data"></div>
 
     <script>
@@ -29,7 +31,25 @@
         function buttonClick() {
             if (socket.readyState === WebSocket.OPEN) {
                 console.log("here")
-                socket.send("auth,testststst,hsbfhfb");
+                socket.send("auth,teststststfff,hsbfffffhfb");
+            } else {
+                console.error('WebSocket connection is not open.');
+            }
+        }
+
+        function buttonClick1() {
+            if (socket.readyState === WebSocket.OPEN) {
+                console.log("here")
+                socket.send("score,5");
+            } else {
+                console.error('WebSocket connection is not open.');
+            }
+        }
+
+        function buttonClick2() {
+            if (socket.readyState === WebSocket.OPEN) {
+                console.log("here")
+                socket.send("game,test1");
             } else {
                 console.error('WebSocket connection is not open.');
             }
