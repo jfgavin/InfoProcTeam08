@@ -7,6 +7,7 @@
 </head>
 <body>
     <h1>Live Data Stream</h1>
+    <button onclick="buttonClick()">Send</button>
     <div id="data"></div>
 
     <script>
@@ -20,10 +21,19 @@
 
         // Listen for messages
         socket.addEventListener('message', function (event) {
-            console.log('Received data: ', event.data);
+            // console.log('Received data: ', event.data);
             // Update the HTML element with received data
             document.getElementById('data').innerText = 'Received data: ' + event.data;
         });
+
+        function buttonClick() {
+            if (socket.readyState === WebSocket.OPEN) {
+                console.log("here")
+                socket.send("auth,testststst,hsbfhfb");
+            } else {
+                console.error('WebSocket connection is not open.');
+            }
+        }
     </script>
 </body>
 </html>
