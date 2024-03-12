@@ -17,7 +17,6 @@ extends RigidBody3D
 
 @onready var mesh = $PlayerMesh
 
-
 var respawn: Vector3
 var offset: Vector3
 var forward: Vector3
@@ -29,18 +28,19 @@ var button_pressed = false
 
 func _ready() -> void:
 	$FloorCheck.set_as_top_level(true)
-	_respawn_handler()
-	global_position = respawn
-	offset = cam.global_transform.origin - respawn
-	
+
+	respawn = global_position
+	offset = cam.global_position - respawn
 	set_multiplayer_data.call_deferred()
 
 func set_multiplayer_data():
 	client_id = GDSync.get_client_id()#name.to_int()
 	
 #	Give the player model the color of this client
-	mesh.get_active_material(0).albedo_color = GDSync.get_player_data(client_id, "Color", Color.WHITE)
+	if GDSync.is_gdsync_owner(self):
+		mesh.get_active_material(0).albedo_color = GDSync.get_player_data(client_id, "Color", Color.WHITE)
 	GDSync.set_player_data("Score", 0)
+	
 	
 
 	
@@ -52,8 +52,8 @@ func set_multiplayer_data():
 	
 func cam_handler(delta):
 	if cam:
-		var cam_position = cam.global_transform.origin
-		var player_position = global_transform.origin
+		var cam_position = cam.global_position
+		var player_position = global_position
 		var desired_cam_position = cam_position.lerp(player_position + offset, cam_smooth * delta)
 		
 		# Set the camera's position
@@ -69,11 +69,29 @@ func get_cam_directions():
 	
 func _physics_process(delta):
 	if !GDSync.is_gdsync_owner(self): return
-	$FloorCheck.global_transform.origin = global_transform.origin
+	$FloorCheck.global_position = global_position
 	
 	get_cam_directions()
 	cam_handler(delta)
+	_controls(delta)
+	
+	if position.y < -6:
+		var score = GDSync.get_player_data(client_id, "Score", 0)
+		score += 1
+		GDSync.set_player_data("Score", score)
 
+		#global_position = respawn
+
+
+func _move_to_respawn(message: String):
+	
+	print(message)
+	print("Respawn is: " + str(respawn))
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	global_transform.origin = respawn
+
+func _controls(delta):
 	var is_on_floor = $FloorCheck.is_colliding()
 	
 	if Input.is_action_pressed(f_contr):
@@ -96,23 +114,6 @@ func _physics_process(delta):
 	if button == 1 and is_on_floor:
 		apply_central_impulse(Vector3.UP * jump_impulse * delta)
 		
-	if position.y < -10:
-		if Player_Variables.respawn == false:
-			var score = GDSync.get_player_data(client_id, "Score", 0)
-			score += 1
-			GDSync.set_player_data("Score", score)
-			Player_Variables.respawn = true
-		
-		
-	if Player_Variables.respawn == true:
-		linear_velocity = Vector3.ZERO
-		angular_velocity = Vector3.ZERO
-		global_position = respawn
-		await get_tree().create_timer(0.2).timeout
-		#print(name + " loses...")
-		
-		
-		Player_Variables.respawn = false
 
 func _on_area_3d_body_entered(body):
 	if body is RigidBody3D:
@@ -133,42 +134,42 @@ func _on_client_received_controls(my_message):
 	analog_in.y = int(split_message[1])
 	button = int(split_message[2])
 	
-	
-func _respawn_handler():
-	var client_list = GDSync.get_all_clients()
-	client_list.sort()
-	client_id = GDSync.get_client_id()
-	respawn = global_position
-	respawn_height = respawn.y
-	respawn_offset = respawn.z
-	var cam_offset = cam.position - respawn
+#func _respawn_handler():
+	#var client_list = GDSync.get_all_clients()
+	#client_list.sort()
+	#client_id = GDSync.get_client_id()
+	#respawn = global_position
+	#respawn_height = respawn.y
+	#respawn_offset = respawn.z
+	#var cam_offset = cam.position - respawn
 	#print(client_list)
-	for _i in (client_list.size()):
-		if client_id == client_list[_i]:
-			print(_i)
-			
-			if _i == 0:
+	#for _i in (client_list.size()):
+		#if client_id == client_list[_i]:
+			#print(_i)
+#
+			#if _i == 0:
 				#print("I am client: " + str( client_list[_i]))
 				#print("I am at index: " + str(_i))
 				#print("Respawn: "+ str(respawn))
-				pass
-			elif _i == 1:
+				#pass
+			#elif _i == 1:
 				#print("I am client: " + str( client_list[_i]))
 				#print("I am at index: " + str(_i))
-				
-				respawn = Vector3(0, respawn.y, -respawn.z)
-				rotate_y(PI)
-				cam.position.x *= -1
-				cam.position.z *= -1
-				cam.rotate_y(PI)
+
+				#respawn = Vector3(0, respawn.y, -respawn.z)
+				#rotate_y(PI)
+				#cam.position.x *= -1
+				#cam.position.z *= -1
+				#cam.rotate_y(PI)
 				#print("Respawn: "+ str(respawn))
-			elif _i == 2:
-				respawn.rotated(Vector3.UP, PI/2)
-				rotate_y(PI/2)
-				cam.position.rotated(Vector3.UP, PI/2)
-				cam.rotate_y(PI/2)
-			elif _i == 3:
-				respawn.rotated(Vector3.UP, 3*PI/2)
-				rotate_y(3*PI/2)
-				cam.position.rotated(Vector3.UP, 3*PI/2)
-				cam.rotate_y(3*PI/2)
+			#elif _i == 2:
+				#respawn.rotated(Vector3.UP, PI/2)
+				#rotate_y(PI/2)
+				#cam.position.rotated(Vector3.UP, PI/2)
+				#cam.rotate_y(PI/2)
+			#elif _i == 3:
+				#respawn.rotated(Vector3.UP, 3*PI/2)
+				#rotate_y(3*PI/2)
+				#cam.position.rotated(Vector3.UP, 3*PI/2)
+				#cam.rotate_y(3*PI/2)
+#

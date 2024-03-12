@@ -21,10 +21,9 @@ material = SubResource("StandardMaterial3D_vm2fy")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_oewki"]
 
-[node name="PlayerScene" type="Node"]
+[node name="PlayerScene" type="Node3D"]
 
 [node name="Player" type="RigidBody3D" parent="." node_paths=PackedStringArray("cam")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 8)
 physics_material_override = SubResource("PhysicsMaterial_ni2ov")
 gravity_scale = 1.5
 max_contacts_reported = 5
@@ -55,7 +54,7 @@ shape = SubResource("SphereShape3D_oewki")
 
 [node name="Camera" type="Camera3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 5, 14)
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 2, 6)
 
 [node name="PropertySynchronizer" type="Node" parent="."]
 script = ExtResource("4_fehmt")

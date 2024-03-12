@@ -21,6 +21,11 @@ func _process(delta):
 			scale.z -= shrink_rate*delta
 	
 	if Player_Variables.respawn == true:
-		set_init_scale()
-		await get_tree().create_timer(2).timeout
+		_reset_plat_scale()
+		Player_Variables.respawn = false
+	
 
+
+func _reset_plat_scale():
+	set_init_scale()
+	await get_tree().create_timer(2).timeout
