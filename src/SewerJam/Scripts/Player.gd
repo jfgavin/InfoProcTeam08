@@ -105,12 +105,13 @@ func _physics_process(delta):
 		
 		
 	if Player_Variables.respawn == true:
+		linear_velocity = Vector3.ZERO
+		angular_velocity = Vector3.ZERO
 		global_position = respawn
 		await get_tree().create_timer(0.2).timeout
 		#print(name + " loses...")
 		
-		linear_velocity = Vector3.ZERO
-		angular_velocity = Vector3.ZERO
+		
 		Player_Variables.respawn = false
 
 func _on_area_3d_body_entered(body):
@@ -135,23 +136,32 @@ func _on_client_received_controls(my_message):
 	
 func _respawn_handler():
 	var client_list = GDSync.get_all_clients()
+	client_list.sort()
+	client_id = GDSync.get_client_id()
 	respawn = global_position
 	respawn_height = respawn.y
 	respawn_offset = respawn.z
 	var cam_offset = cam.position - respawn
-	
+	#print(client_list)
 	for _i in (client_list.size()):
 		if client_id == client_list[_i]:
 			print(_i)
 			
 			if _i == 0:
-				break
+				#print("I am client: " + str( client_list[_i]))
+				#print("I am at index: " + str(_i))
+				#print("Respawn: "+ str(respawn))
+				pass
 			elif _i == 1:
+				#print("I am client: " + str( client_list[_i]))
+				#print("I am at index: " + str(_i))
+				
 				respawn = Vector3(0, respawn.y, -respawn.z)
 				rotate_y(PI)
 				cam.position.x *= -1
 				cam.position.z *= -1
 				cam.rotate_y(PI)
+				#print("Respawn: "+ str(respawn))
 			elif _i == 2:
 				respawn.rotated(Vector3.UP, PI/2)
 				rotate_y(PI/2)
