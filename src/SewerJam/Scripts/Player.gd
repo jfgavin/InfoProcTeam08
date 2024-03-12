@@ -74,45 +74,31 @@ func _physics_process(delta):
 	get_cam_directions()
 	cam_handler(delta)
 	_controls(delta)
-	
-	if position.y < -6:
-		var score = GDSync.get_player_data(client_id, "Score", 0)
-		score += 1
-		GDSync.set_player_data("Score", score)
-
-		#global_position = respawn
-
-
-func _move_to_respawn(message: String):
-	
-	print(message)
-	print("Respawn is: " + str(respawn))
-	linear_velocity = Vector3.ZERO
-	angular_velocity = Vector3.ZERO
-	global_transform.origin = respawn
 
 func _controls(delta):
-	var is_on_floor = $FloorCheck.is_colliding()
 	
-	if Input.is_action_pressed(f_contr):
-		apply_torque(forward * rolling_force * delta)
-
-	elif Input.is_action_pressed(b_contr):
-		apply_torque(-forward * rolling_force * delta)
-
-	if Input.is_action_pressed(l_contr):
-		apply_torque(-right * rolling_force * delta)
-	
-	elif Input.is_action_pressed(r_contr):
-		apply_torque(right * rolling_force * delta)
+	if GDSync.is_gdsync_owner(self):
+		var is_on_floor = $FloorCheck.is_colliding()
 		
-	if Input.is_action_just_pressed(j_contr) and is_on_floor:
-		apply_central_impulse(Vector3.UP*jump_impulse* delta)
+		if Input.is_action_pressed(f_contr):
+			apply_torque(forward * rolling_force * delta)
 
-	apply_torque(-forward * rolling_force * analog_in.y * delta / analog_mag)
-	apply_torque(-right * rolling_force * analog_in.x * delta / analog_mag)
-	if button == 1 and is_on_floor:
-		apply_central_impulse(Vector3.UP * jump_impulse * delta)
+		elif Input.is_action_pressed(b_contr):
+			apply_torque(-forward * rolling_force * delta)
+
+		if Input.is_action_pressed(l_contr):
+			apply_torque(-right * rolling_force * delta)
+		
+		elif Input.is_action_pressed(r_contr):
+			apply_torque(right * rolling_force * delta)
+			
+		if Input.is_action_just_pressed(j_contr) and is_on_floor:
+			apply_central_impulse(Vector3.UP*jump_impulse* delta)
+			
+		apply_torque(-forward * rolling_force * analog_in.y * delta / analog_mag)
+		apply_torque(-right * rolling_force * analog_in.x * delta / analog_mag)
+		if button == 1 and is_on_floor:
+			apply_central_impulse(Vector3.UP * jump_impulse * delta)
 		
 
 func _on_area_3d_body_entered(body):
@@ -127,12 +113,28 @@ func option_1(body):
 func option_2(body):
 	body.apply_central_impulse(3*get_linear_velocity())
 
-func _on_client_received_controls(my_message):
 
-	var split_message = my_message.split(",", true, 0)
-	analog_in.x = int(split_message[0])
-	analog_in.y = int(split_message[1])
-	button = int(split_message[2])
+func _on_client_received_controls(my_message):
+	if GDSync.is_gdsync_owner(self):
+		print(my_message)
+		var split_message = my_message.split(",", true, 0)
+		if !split_message[3].is_empty():
+			analog_in.x = int(split_message[0])
+			analog_in.y = int(split_message[1])
+			button = int(split_message[2])
+		print(str(analog_in))
+		print(str(button))
+	
+	#if GDSync.is_gdsync_owner(self):
+		#print(my_message)
+		#var split_message = my_message.split(",", true, 0)
+		#var tmp = int(split_message[0])
+		#if tmp != 0: analog_in.x = tmp
+		#tmp = int(split_message[1])
+		#if tmp != 0: analog_in.y = tmp
+		#button = int(split_message[2])
+		#print(str(analog_in))
+		#print(str(button))
 	
 #func _respawn_handler():
 	#var client_list = GDSync.get_all_clients()

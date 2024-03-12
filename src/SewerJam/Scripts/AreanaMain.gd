@@ -5,11 +5,14 @@ var clients
 
 @onready var plat = get_node("Spatial/Platform")
 var plat_scale
+var fall_depth = -6
 
 
 func _ready():
 	clients = GDSync.get_all_clients()
 	plat_scale = plat.scale
+	GDSync.expose_func(_respawn_all)
+	#GDSync.set_lobby_tags("Time", Time.get_datetime_string_from_system())
 
 func _enter_tree():
 #	Connect all relevant signals. Make sure to handle disconnects!
@@ -61,14 +64,21 @@ func _process(delta):
 	for id in clients:
 		var player_parent: Node3D = get_node(str(id))
 		var player: RigidBody3D = player_parent.get_node("Player")
-		print(str(player.global_position))
-		if player.global_position.y <= -6:
+		if player.global_position.y <= fall_depth:
 			_respawn_all()
+			GDSync.call_func(_respawn_all)
 
 func _respawn_all():
 	var i = 1
 	plat.scale = plat_scale
 	for id in clients:
 		var player = get_node(str(id)).get_node("Player")
+		if id == GDSync.get_client_id():
+			if player.position.y > fall_depth:
+				var score = GDSync.get_player_data(id, "Score", 0)
+				score += 1
+				GDSync.set_player_data("Score", score)
 		player.position = Vector3.ZERO
+		player.linear_velocity = Vector3.ZERO
+		player.angular_velocity = Vector3.ZERO
 		
