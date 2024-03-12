@@ -11,22 +11,26 @@ extends RigidBody3D
 @export var j_contr: String
 @export var Player_Variables: Resource
 @export var analog_mag = 255
+@export var respawn_offset = 8
+@export var respawn_height = 3
+@export var camera_offset = 6
 
 @onready var mesh = $PlayerMesh
+
 
 var respawn: Vector3
 var offset: Vector3
 var forward: Vector3
 var right: Vector3
 var client_id: int
-var rot_angle = 0
 var analog_in: Vector2
 var button: int
 var button_pressed = false
 
 func _ready() -> void:
 	$FloorCheck.set_as_top_level(true)
-	respawn = global_transform.origin
+	_respawn_handler()
+	global_position = respawn
 	offset = cam.global_transform.origin - respawn
 	
 	set_multiplayer_data.call_deferred()
@@ -37,7 +41,7 @@ func set_multiplayer_data():
 #	Give the player model the color of this client
 	mesh.get_active_material(0).albedo_color = GDSync.get_player_data(client_id, "Color", Color.WHITE)
 	GDSync.set_player_data("Score", 0)
-	_respawn_pos()
+	
 
 	
 #	Display the username of this client
@@ -86,7 +90,6 @@ func _physics_process(delta):
 		
 	if Input.is_action_just_pressed(j_contr) and is_on_floor:
 		apply_central_impulse(Vector3.UP*jump_impulse* delta)
-	
 
 	apply_torque(-forward * rolling_force * analog_in.y * delta / analog_mag)
 	apply_torque(-right * rolling_force * analog_in.x * delta / analog_mag)
@@ -102,12 +105,12 @@ func _physics_process(delta):
 		
 		
 	if Player_Variables.respawn == true:
+		global_position = respawn
 		await get_tree().create_timer(0.2).timeout
 		#print(name + " loses...")
 		
 		linear_velocity = Vector3.ZERO
 		angular_velocity = Vector3.ZERO
-		_respawn_pos()
 		Player_Variables.respawn = false
 
 func _on_area_3d_body_entered(body):
@@ -122,29 +125,6 @@ func option_1(body):
 func option_2(body):
 	body.apply_central_impulse(3*get_linear_velocity())
 
-func _respawn_pos():
-	var client_list = GDSync.get_all_clients()
-	var client_number = client_list.size()
-	rot_angle = 2*PI / client_number
-	for _i in client_number:
-		if client_id == client_list[_i]:
-			rot_angle *= _i
-			_rot_around_origin()
-
-			
-func _rot_around_origin():
-	var rotation_point = Vector3.ZERO
-	var distance_from_point = respawn.dot(Vector3(1, 1, 1))
-	# set the position to the point
-	global_position = rotation_point
-	# offset using the rotation
-	global_position += Vector3(sin(rot_angle) * distance_from_point, respawn.y, cos(rot_angle) * distance_from_point) 
-	# rotate
-	rotate_y(rot_angle)
-
-
-
-
 func _on_client_received_controls(my_message):
 
 	var split_message = my_message.split(",", true, 0)
@@ -152,3 +132,33 @@ func _on_client_received_controls(my_message):
 	analog_in.y = int(split_message[1])
 	button = int(split_message[2])
 	
+	
+func _respawn_handler():
+	var client_list = GDSync.get_all_clients()
+	respawn = global_position
+	respawn_height = respawn.y
+	respawn_offset = respawn.z
+	var cam_offset = cam.position - respawn
+	
+	for _i in (client_list.size()):
+		if client_id == client_list[_i]:
+			print(_i)
+			
+			if _i == 0:
+				break
+			elif _i == 1:
+				respawn = Vector3(0, respawn.y, -respawn.z)
+				rotate_y(PI)
+				cam.position.x *= -1
+				cam.position.z *= -1
+				cam.rotate_y(PI)
+			elif _i == 2:
+				respawn.rotated(Vector3.UP, PI/2)
+				rotate_y(PI/2)
+				cam.position.rotated(Vector3.UP, PI/2)
+				cam.rotate_y(PI/2)
+			elif _i == 3:
+				respawn.rotated(Vector3.UP, 3*PI/2)
+				rotate_y(3*PI/2)
+				cam.position.rotated(Vector3.UP, 3*PI/2)
+				cam.rotate_y(3*PI/2)
