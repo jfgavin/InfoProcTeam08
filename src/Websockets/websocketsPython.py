@@ -56,7 +56,7 @@ async def parse_tap_setting(s, glbl_username, glbl_settting, glbl_scores, glbl_g
     glbl_taps = [tap_values[num], tap_values[num]]
     # print(glbl_username)
     username = await glbl_username.get()
-    print("this is what is stored", username)
+    # print("this is what is stored", username)
     await glbl_username.put(username)
     if username != "": change_filter(username, glbl_taps)
 
@@ -81,7 +81,7 @@ async def FPGAdata(websocket, glbl_username, glbl_settting, glbl_scores, glbl_ga
         # print("Start of FPGAData")
         ju.write("".encode())
         data = str(ju.read())
-        # print("data", data)
+        print("data", data)
         start = data.find("(")
         end = data.find(")")
         if start == -1 or end == -1:
