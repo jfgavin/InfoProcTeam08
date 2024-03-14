@@ -7,13 +7,13 @@ var clients
 var plat_scale
 var fall_depth = -6
 
-var websocket = $Client/Websocket
+var websocket
 
 
 func _ready():
 	clients = GDSync.get_all_clients()
-	plat_scale = plat.scale
 	GDSync.expose_func(_respawn_all)
+	websocket = $Client/Websocket
 	#GDSync.set_lobby_tags("Time", Time.get_datetime_string_from_system())
 
 func _enter_tree():
