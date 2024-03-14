@@ -85,5 +85,7 @@ func _respawn_all():
 		player.angular_velocity = Vector3.ZERO
 		
 func _send_timestamp():
-	for id in GDSync.get_all_clients():	
-		websocket.send_text("game," + timestamp +"," + str(GDSync.get_player_data(id, "Username", "")))
+	GDSync.set_lobby_tag("Time", timestamp)
+	await get_tree().create_timer(0.2).timeout
+	for id in GDSync.get_all_clients():
+		websocket.send_text("game," + GDSync.get_lobby_data("Time", "") +"," + str(GDSync.get_player_data(id, "Username", "")))

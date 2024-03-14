@@ -165,8 +165,8 @@ func process_message(request : Array) -> void:
 			session_controller.override_lobby_data(request[ENUMS.MESSAGE_DATA.VALUE])
 		ENUMS.MESSAGE_TYPE.LOBBY_DATA_CHANGED:
 			session_controller.lobby_data_changed(request[ENUMS.MESSAGE_DATA.VALUE])
-		ENUMS.MESSAGE_TYPE.LOBBY_TAGS_CHANGED:
-			session_controller.lobby_tags_changed(request[ENUMS.MESSAGE_DATA.VALUE])
+		#ENUMS.MESSAGE_TYPE.LOBBY_TAGS_CHANGED:
+			#session_controller.lobby_tags_changed(request[ENUMS.MESSAGE_DATA.VALUE])
 		ENUMS.MESSAGE_TYPE.PLAYER_DATA_RECEIVED:
 			session_controller.override_player_data(request[ENUMS.MESSAGE_DATA.VALUE])
 		ENUMS.MESSAGE_TYPE.PLAYER_DATA_CHANGED:
