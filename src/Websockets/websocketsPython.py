@@ -59,9 +59,11 @@ async def parse_tap_setting(s, glbl_username, glbl_settting, glbl_scores, glbl_g
     # print("this is what is stored", username)
     await glbl_username.put(username)
     if username != "": change_filter(username, glbl_taps)
+    print(username)
 
     gameid = await glbl_gameid.get()
     await glbl_gameid.put(gameid)
+    print("this is the game_id: ", gameid)
     if gameid != "": await score_req(gameid, glbl_settting, glbl_scores)
 
     scores = await glbl_scores.get()
@@ -81,7 +83,7 @@ async def FPGAdata(websocket, glbl_username, glbl_settting, glbl_scores, glbl_ga
         # print("Start of FPGAData")
         ju.write("".encode())
         data = str(ju.read())
-        print("data", data)
+        # print("data", data)
         start = data.find("(")
         end = data.find(")")
         if start == -1 or end == -1:
@@ -135,8 +137,8 @@ async def FPGAdata(websocket, glbl_username, glbl_settting, glbl_scores, glbl_ga
 
     # pass
 
-#score,score_val
-#game,game_id
+#score,score_val,username,game_id
+#game,game_id,username
 async def parse_command(s, websocket, glbl_username, glbl_settting, glbl_scores, glbl_gameid):
     cm = s.split(",")
     if len(cm) < 0:
@@ -147,10 +149,10 @@ async def parse_command(s, websocket, glbl_username, glbl_settting, glbl_scores,
     elif cm[0] == "colourset":
         change_colour(cm[1], cm[2])
     elif cm[0] == "score":
-        await change_score(glbl_username, glbl_gameid, cm[1], 0, 0)
+        await change_score(glbl_username, glbl_gameid, cm[1], 0, 0, cm[2],cm[3])
         # await score_req(cm[1], glbl_settting, glbl_scores)
     elif cm[0] == "game":
-        await create_game(glbl_username, cm[1], glbl_gameid)
+        await create_game(glbl_username, cm[1], glbl_gameid, cm[2])
     # elif cm
 
 async def recv(websocket, glbl_username, glbl_settting, glbl_scores, glbl_gameid):
@@ -158,37 +160,43 @@ async def recv(websocket, glbl_username, glbl_settting, glbl_scores, glbl_gameid
         # print("waiting for message")
         message = await websocket.recv()
         #message = "score, arav"
-        print(message)
+        # print(message)
         await parse_command(message, websocket, glbl_username, glbl_settting, glbl_scores, glbl_gameid)
 
 async def score_req(game_id, glbl_settting, glbl_scores):
-    # print("score here")
-    url = f"{TLD}/game/all_scores/{game_id}"
-    response = requests.get(url, verify=False)
-    # print(response)
-    if response.status_code == 200:
+    try:
+        # print("score here")
+        url = f"{TLD}/game/all_scores/{game_id}"
+        response = requests.get(url, verify=False)
         # print(response)
-        data = dict(response.json())
-        # data_dict = json.load(data)
-        # print(data)
-        s1 = data["score1"]
-        s2 = data["score2"]
-        await glbl_scores.get()
-        await glbl_scores.put([data["score1"], data["score2"]])
-        s1 = str(data["score1"]).zfill(2)
-        s2 = str(data["score2"]).zfill(2)
+        if response.status_code == 200:
+            # print(response)
+            data = dict(response.json())
+            # data_dict = json.load(data)
+            # print(data)
+            s1 = data["score1"]
+            s2 = data["score2"]
+            await glbl_scores.get()
+            await glbl_scores.put([data["score1"], data["score2"]])
+            s1 = str(data["score1"]).zfill(2)
+            s2 = str(data["score2"]).zfill(2)
 
-        setting = await glbl_settting.get()
-        await glbl_settting.put(setting)
-        FPGA_write([s1, s2], [tap_values[setting], tap_values[setting]])
-        # s = f'({s1},{s2},{glbl_taps[0]},{glbl_taps[0]})\0'
-        # print(s)
-        # for i in range(5):
-        #     ju.write(s.encode())
-        # print(json.dumps(data, indent=4))
+            setting = await glbl_settting.get()
+            await glbl_settting.put(setting)
+            print("s1: ", s1, "|", "s2: ", s2)
+            FPGA_write([s1, s2], [tap_values[setting], tap_values[setting]])
+            # s = f'({s1},{s2},{glbl_taps[0]},{glbl_taps[0]})\0'
+            # print(s)
+            # for i in range(5):
+            #     ju.write(s.encode())
+            # print(json.dumps(data, indent=4))
 
-    else:
-        print(f"Error: Request failed with status code {response.status_code}")
+        else:
+            print(f"Error: Request failed with status code {response.status_code}")
+    except Exception as e:
+        # print(e)
+        # print("failed to get score")
+        pass 
 
 
 # def add_user(username, password):
@@ -224,9 +232,9 @@ async def auth(username, password, websocket, glbl_username, glbl_settting):
         print(f"Error: Request failed with status code {response.status_code}")
 
 
-async def create_game(glbl_username, gameid, glbl_gameid):
+async def create_game(glbl_username, gameid, glbl_gameid, username):
     url = f"{TLD}/game/add"
-    username = await glbl_username.get()
+    # username = await glbl_username.get()
     await glbl_username.put(username)
     # game_id = await glbl_gameid.get()
     await glbl_gameid.put(gameid)
@@ -235,7 +243,7 @@ async def create_game(glbl_username, gameid, glbl_gameid):
     if response.status_code == 200:
         # print(response)
         data = response.json()
-        print(json.dumps(data, indent=4))
+        # print(json.dumps(data, indent=4))
     else:
         print(f"Error: Request failed with status code {response.status_code}")
 
@@ -252,12 +260,12 @@ async def create_game(glbl_username, gameid, glbl_gameid):
 #         print(f"Error: Request failed with status code {response.status_code}")
 
 
-async def change_score(glbl_username, glbl_gameid, score, kills, deaths):
+async def change_score(glbl_username, glbl_gameid, score, kills, deaths, username, game_id):
     url = f"{TLD}/game/update"
 
-    username = await glbl_username.get()
+    # username = await glbl_username.get()
     await glbl_username.put(username)
-    game_id = await glbl_gameid.get()
+    # game_id = await glbl_gameid.get()
     await glbl_gameid.put(game_id)
     jsonbody = {
         "username": username,
@@ -344,9 +352,12 @@ if __name__ == "__main__":
             glbl_scores = asyncio.Queue()
             glbl_gameid = asyncio.Queue()
             await asyncio.gather(FPGAdata(websocket, glbl_username, glbl_settting, glbl_scores, glbl_gameid), recv(websocket, glbl_username, glbl_settting, glbl_scores, glbl_gameid))
-            #await asyncio.gather(FPGAdata(websocket))
+            #await asyncio.gather(FPGAdata(websocket)
+        except websockets.exceptions.ConnectionClosedError:
+            print("connection closed")
         finally:
            connected.remove(websocket)
+        #    await handler(websocket, path)
 
 
     start_server = websockets.serve(handler, "localhost", 12000)
