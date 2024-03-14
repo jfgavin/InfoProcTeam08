@@ -194,5 +194,3 @@ script = ExtResource("14_bly3h")
 [node name="Websocket" type="Node" parent="Client"]
 script = ExtResource("15_a8dxx")
 url_server = "ws://localhost:12000"
-
-[connection signal="text_received" from="Client/Websocket" to="Client" method="_on_websocket_text_received"]

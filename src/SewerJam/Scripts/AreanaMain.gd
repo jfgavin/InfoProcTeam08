@@ -3,17 +3,17 @@ extends Node3D
 var PLAYER_SCENE : PackedScene = load("res://Scenes/player_scene.tscn")
 var clients
 
-@onready var plat = get_node("Spatial/Platform")
-var plat_scale
+@onready var plat = $Spatial/Platform
+@onready var plat_scale = plat.scale
+@onready var websocket = $Client/Websocket
+@onready var timestamp = Time.get_datetime_string_from_system()
+
 var fall_depth = -6
-
-var websocket
-
 
 func _ready():
 	clients = GDSync.get_all_clients()
 	GDSync.expose_func(_respawn_all)
-	websocket = $Client/Websocket
+	_send_timestamp()
 	#GDSync.set_lobby_tags("Time", Time.get_datetime_string_from_system())
 
 func _enter_tree():
@@ -64,8 +64,7 @@ func client_left(client_id : int):
 
 func _process(delta):
 	for id in clients:
-		var player_parent: Node3D = get_node(str(id))
-		var player: RigidBody3D = player_parent.get_node("Player")
+		var player: Node3D = get_node(str(id)).get_node("Player")
 		if player.global_position.y <= fall_depth:
 			_respawn_all()
 			GDSync.call_func(_respawn_all)
@@ -79,9 +78,12 @@ func _respawn_all():
 			if player.position.y > fall_depth:
 				var score = GDSync.get_player_data(id, "Score", 0)
 				score += 1
-				websocket.send_text("score," + str(score))
+				websocket.send_text("score," + str(score) + "," + str(GDSync.get_player_data(id, "Username", "")) + "," + timestamp)
 				GDSync.set_player_data("Score", score)
 		player.position = Vector3.ZERO
 		player.linear_velocity = Vector3.ZERO
 		player.angular_velocity = Vector3.ZERO
 		
+func _send_timestamp():
+	for id in GDSync.get_all_clients():	
+		websocket.send_text("game," + timestamp +"," + str(GDSync.get_player_data(id, "Username", "")))
