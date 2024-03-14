@@ -7,6 +7,8 @@ var clients
 var plat_scale
 var fall_depth = -6
 
+var websocket = $Client/Websocket
+
 
 func _ready():
 	clients = GDSync.get_all_clients()
@@ -77,6 +79,7 @@ func _respawn_all():
 			if player.position.y > fall_depth:
 				var score = GDSync.get_player_data(id, "Score", 0)
 				score += 1
+				websocket.send_text("score," + str(score))
 				GDSync.set_player_data("Score", score)
 		player.position = Vector3.ZERO
 		player.linear_velocity = Vector3.ZERO
