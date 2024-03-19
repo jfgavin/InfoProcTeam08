@@ -40,12 +40,6 @@ TLD = "https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080"
 
 
 x, y, button, switch = 0, 0, 0, 0
-try:
-    ju = intel_jtag_uart.intel_jtag_uart()
-except Exception as e:
-    print(e)
-    exit()
-
 
 async def parse_tap_setting(s, glbl_username, glbl_settting, glbl_scores, glbl_gameid):
     num = int(s.split(",")[3])
@@ -108,33 +102,6 @@ async def FPGAdata(websocket, glbl_username, glbl_settting, glbl_scores, glbl_ga
             #Check this
             # print("goes here")
             await asyncio.gather(*[websocket.send(previous) for websocket in connected])#
-
-        # websocket.recv()
-        #)()
-        #()(
-        #()
-        
-        
-        # start = data.find("(")
-        # end = data.find(")")
-        # if start == -1 or end == -1 or :
-        #     await asyncio.gather(*[websocket.send(previous) for websocket in connected])
-        #     continue
-        # )(  )
-        # while end < start:
-        #     end += data[end + 1 :].find(")") + 1
-        # last = data[start+1:end]
-
-        # if last != "":
-        #     print(last)
-        #     previous = last
-        #     await asyncio.gather(*[websocket.send(last) for websocket in connected])
-        #     print("lol")
-        # else:
-        #     #Check this
-        #     print("goes here")
-        #     await asyncio.gather(*[websocket.send(previous) for websocket in connected])
-
     # pass
 
 #score,score_val,username,game_id
@@ -149,6 +116,7 @@ async def parse_command(s, websocket, glbl_username, glbl_settting, glbl_scores,
     elif cm[0] == "colourset":
         change_colour(cm[1], cm[2])
     elif cm[0] == "score":
+        print("this is the is the list of arguements recieved: \n", cm)
         await change_score(glbl_username, glbl_gameid, cm[1], 0, 0, cm[2],cm[3])
         # await score_req(cm[1], glbl_settting, glbl_scores)
     elif cm[0] == "game":
@@ -241,9 +209,9 @@ async def create_game(glbl_username, gameid, glbl_gameid, username):
     jsonbody = {"username": username, "game_id": gameid}
     response = requests.post(url, verify=False, json=jsonbody)
     if response.status_code == 200:
-        # print(response)
         data = response.json()
-        # print(json.dumps(data, indent=4))
+        print("response after sending game/add:")
+        print(json.dumps(data, indent=4))
     else:
         print(f"Error: Request failed with status code {response.status_code}")
 
@@ -276,8 +244,9 @@ async def change_score(glbl_username, glbl_gameid, score, kills, deaths, usernam
     }
     response = requests.patch(url, verify=False, json=jsonbody)
     if response.status_code == 200:
-        print(response)
+        # print(response)
         data = response.json()
+        print("response after sending game/update:")
         print(json.dumps(data, indent=4))
     else:
         print(f"Error: Request failed with status code {response.status_code}")
@@ -335,11 +304,21 @@ def FPGA_write(scores, taps):
     # print(s)
     for i in range(5):
         ju.write(s.encode())
+        pass
 
 
 connected = set()
 
 if __name__ == "__main__":
+    try:
+        ju = intel_jtag_uart.intel_jtag_uart()
+        # ju = "test"
+        pass
+    except Exception as e:
+        print(e)
+        exit()
+
+
     # score_req("arav")
     async def handler(websocket, path):
         connected.add(websocket)
@@ -351,9 +330,10 @@ if __name__ == "__main__":
             glbl_settting = asyncio.Queue()
             glbl_scores = asyncio.Queue()
             glbl_gameid = asyncio.Queue()
+            print("running")
             await asyncio.gather(FPGAdata(websocket, glbl_username, glbl_settting, glbl_scores, glbl_gameid), recv(websocket, glbl_username, glbl_settting, glbl_scores, glbl_gameid))
             #await asyncio.gather(FPGAdata(websocket)
-        except websockets.exceptions.ConnectionClosedError:
+        except:
             print("connection closed")
         finally:
            connected.remove(websocket)
@@ -364,3 +344,5 @@ if __name__ == "__main__":
 
     asyncio.get_event_loop().run_until_complete(start_server)
     asyncio.get_event_loop().run_forever()
+           
+    

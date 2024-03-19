@@ -107,7 +107,7 @@ async def get_all_scores(game_id: str):
         }
     except Exception as e:
         print(e)
-        return FAIL_MESS
+        return {**FAIL_MESS, "score1": 0, "score2": 0}
 
 # filter endpoints
 @app.get("/filter/get")
