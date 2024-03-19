@@ -92,7 +92,8 @@ async def update_game_data(req: GameChange):
     try:
         db.change_game_data(req.game_id, req.username, req.score, req.kills, req.deaths)
         return {**SUCC_MESS}
-    except:
+    except Exception as e:
+        print(e)
         return FAIL_MESS
 
 @app.get("/game/all_scores/{game_id}")

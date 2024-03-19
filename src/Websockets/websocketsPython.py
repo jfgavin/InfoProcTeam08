@@ -53,7 +53,7 @@ async def parse_tap_setting(s, glbl_username, glbl_settting, glbl_scores, glbl_g
     # print("this is what is stored", username)
     await glbl_username.put(username)
     if username != "": change_filter(username, glbl_taps)
-    print(username)
+    print("this is the username: ", username)
 
     gameid = await glbl_gameid.get()
     await glbl_gameid.put(gameid)
@@ -62,6 +62,7 @@ async def parse_tap_setting(s, glbl_username, glbl_settting, glbl_scores, glbl_g
 
     scores = await glbl_scores.get()
     await glbl_scores.put(scores)
+    print("this is the scores: ", scores)
     FPGA_write(scores, glbl_taps)
 
 
@@ -153,11 +154,6 @@ async def score_req(game_id, glbl_settting, glbl_scores):
             await glbl_settting.put(setting)
             print("s1: ", s1, "|", "s2: ", s2)
             FPGA_write([s1, s2], [tap_values[setting], tap_values[setting]])
-            # s = f'({s1},{s2},{glbl_taps[0]},{glbl_taps[0]})\0'
-            # print(s)
-            # for i in range(5):
-            #     ju.write(s.encode())
-            # print(json.dumps(data, indent=4))
 
         else:
             print(f"Error: Request failed with status code {response.status_code}")
@@ -166,17 +162,6 @@ async def score_req(game_id, glbl_settting, glbl_scores):
         # print("failed to get score")
         pass 
 
-
-# def add_user(username, password):
-#     url = f"{TLD}/add_user"
-#     jsonbody = {"username": username, "password": password}
-#     response = requests.get(url, verify=False, json=jsonbody)
-#     if response.status_code == 200:
-#         print(response)
-#         data = response.json()
-#         print(json.dumps(data, indent=4))
-#     else:
-#         print(f"Error: Request failed with status code {response.status_code}")
 
 
 async def auth(username, password, websocket, glbl_username, glbl_settting):
