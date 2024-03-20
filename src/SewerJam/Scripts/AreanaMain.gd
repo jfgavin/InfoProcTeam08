@@ -17,9 +17,11 @@ func _ready():
 	GDSync.expose_func(_respawn_all)
 	GDSync.expose_func(_set_timestamp)
 	if GDSync.is_host():
-		timestamp = Time.get_datetime_string_from_system()
+		timestamp = Time.get_datetime_string_from_system().replace(":","-")
 		GDSync.call_func(_set_timestamp, [timestamp])
 	#GDSync.set_lobby_tags("Time", Time.get_datetime_string_from_system())
+	for _i in 5:
+		websocket.send_text("game,"+str(timestamp)+","+str(GDSync.get_player_data(GDSync.get_client_id(), "Username", "UnknownUser")))
 
 func _enter_tree():
 #	Connect all relevant signals. Make sure to handle disconnects!
@@ -83,7 +85,7 @@ func _respawn_all():
 			if player.position.y > fall_depth:
 				var score = GDSync.get_player_data(id, "Score", 0)
 				score += 1
-				$Websocket.send_text("score,"+str(score)+","+str(GDSync.get_player_data(id, "Username", "UnknownUser"))+","+str(timestamp))
+				websocket.send_text("score,"+str(score)+","+str(GDSync.get_player_data(id, "Username", "UnknownUser"))+","+str(timestamp))
 				GDSync.set_player_data("Score", score)
 		player.position = Vector3.ZERO
 		player.linear_velocity = Vector3.ZERO
