@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://dxv3um0nt0768"]
+[gd_scene load_steps=8 format=3 uid="uid://dxv3um0nt0768"]
 
 [ext_resource type="PackedScene" uid="uid://8qy4jenu2w1m" path="res://GD-SyncTemplates/LobbyBrowser/lobby_browser.tscn" id="1_dgkn0"]
 [ext_resource type="Script" path="res://Menus/lobby_browsing_menu.gd" id="1_q6obi"]
 [ext_resource type="Theme" uid="uid://5whm1igkt23h" path="res://addons/GD-Sync/UI/ConfigMenu/GD-Theme.tres" id="3_2opek"]
+[ext_resource type="Theme" uid="uid://7ss1adox2maa" path="res://Assets/Themes/MontserratMedTheme.tres" id="4_g8ecu"]
 [ext_resource type="Script" path="res://Menus/lobby_creator.gd" id="4_vxmqb"]
 [ext_resource type="Script" path="res://Menus/lobby_joiner.gd" id="5_org80"]
+[ext_resource type="Theme" uid="uid://djo6l6320888f" path="res://Assets/Themes/GrandStylusTheme.tres" id="6_spc40"]
 
 [node name="LobbyBrowsingMenu" type="Control"]
 layout_mode = 3
@@ -30,6 +32,7 @@ layout_mode = 2
 [node name="LobbyBrowser" parent="LobbyBrowser/VBoxContainer" instance=ExtResource("1_dgkn0")]
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("4_g8ecu")
 
 [node name="CenterContainer" type="CenterContainer" parent="LobbyBrowser/VBoxContainer"]
 layout_mode = 2
@@ -83,11 +86,13 @@ layout_mode = 2
 
 [node name="LobbyNameTitle" type="Label" parent="LobbyCreator/VBoxContainer/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("6_spc40")
 text = "Lobby Name"
 
 [node name="LobbyName" type="LineEdit" parent="LobbyCreator/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("4_g8ecu")
 
 [node name="Spacer1" type="Control" parent="LobbyCreator/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 20)
@@ -95,12 +100,14 @@ layout_mode = 2
 
 [node name="PasswordTitle" type="Label" parent="LobbyCreator/VBoxContainer/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("6_spc40")
 text = "Password
 "
 
 [node name="Password" type="LineEdit" parent="LobbyCreator/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("4_g8ecu")
 placeholder_text = "(Optional)"
 
 [node name="Spacer2" type="Control" parent="LobbyCreator/VBoxContainer/VBoxContainer"]
@@ -109,11 +116,13 @@ layout_mode = 2
 
 [node name="PlayerLimitTitle" type="Label" parent="LobbyCreator/VBoxContainer/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("6_spc40")
 text = "Player Limit"
 
 [node name="PlayerLimit" type="SpinBox" parent="LobbyCreator/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("4_g8ecu")
 value = 4.0
 suffix = "players"
 
@@ -126,10 +135,12 @@ layout_mode = 2
 
 [node name="Visible" type="CheckButton" parent="LobbyCreator/VBoxContainer/VBoxContainer/Visibility"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 button_pressed = true
 
 [node name="Label" type="Label" parent="LobbyCreator/VBoxContainer/VBoxContainer/Visibility"]
+visible = false
 layout_mode = 2
 text = "Publicly Visible"
 
@@ -137,6 +148,7 @@ text = "Publicly Visible"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
+theme = ExtResource("4_g8ecu")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -193,6 +205,7 @@ text = "Lobby Name"
 [node name="JoinName" type="LineEdit" parent="LobbyJoiner/VBoxContainer/VBoxContainer/JoinNameBox"]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("4_g8ecu")
 
 [node name="Spacer1" type="Control" parent="LobbyJoiner/VBoxContainer/VBoxContainer/JoinNameBox"]
 custom_minimum_size = Vector2(0, 20)
@@ -210,11 +223,13 @@ text = "Password
 [node name="JoinPassword" type="LineEdit" parent="LobbyJoiner/VBoxContainer/VBoxContainer/JoinPasswordBox"]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("4_g8ecu")
 
 [node name="JoinMessage" type="Label" parent="LobbyJoiner/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
+theme = ExtResource("4_g8ecu")
 horizontal_alignment = 1
 vertical_alignment = 1
 

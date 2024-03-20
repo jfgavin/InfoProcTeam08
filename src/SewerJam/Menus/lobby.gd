@@ -55,8 +55,7 @@ func _on_start_pressed():
 #	Close the lobby so that no new players can join
 	GDSync.close_lobby()
 	
-#	Sets lobby tag with array of all player IDs	- used for respawns
-
+			
 #	Call the "switch_scene" function on all other clients in the lobby
 	GDSync.call_func(switch_scene)
 	

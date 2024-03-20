@@ -16,8 +16,6 @@ func _write_message():
 	my_message += str(GDSync.get_player_data(client_id, "Username", "UnknownUsername"))
 	my_message += ","
 	my_message += str(GDSync.get_player_data(client_id, "Password", "UnknownPassword"))
-	my_message += ","
-	my_message += str((GDSync.get_player_data(client_id, "Color", Color.WHITE)).to_html())
 
 func _on_continue_pressed():
 	_write_message()
@@ -25,6 +23,6 @@ func _on_continue_pressed():
 
 
 func _on_websocket_text_received(peer, message):
-	if message != "false":
+	if Color.html_is_valid(message):
 		login_successful.emit(message)
 	

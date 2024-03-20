@@ -222,13 +222,13 @@ func lobby_data_changed(key : String) -> void:
 	else:
 		GDSync.lobby_data_changed.emit(key, data[key])
 
-func lobby_tags_changed(key : String) -> void:
-	if !lobby_data.has("Tags"): return
-	var tags : Dictionary = lobby_data["Tags"]
-	if !tags.has(key):
-		GDSync.lobby_tags_changed.emit(key, null)
-	else:
-		GDSync.lobby_tags_changed.emit(key, tags[key])
+#func lobby_tags_changed(key : String) -> void:
+	#if !lobby_data.has("Tags"): return
+	#var tags : Dictionary = lobby_data["Tags"]
+	#if !tags.has(key):
+		#GDSync.lobby_tags_changed.emit(key, null)
+	#else:
+		#GDSync.lobby_tags_changed.emit(key, tags[key])
 
 func has_lobby_data(key : String) -> bool:
 	if !lobby_data.has("Data"): return false
