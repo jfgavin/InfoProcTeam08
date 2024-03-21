@@ -6,6 +6,7 @@ import random
 from time import sleep
 import intel_jtag_uart
 import urllib3
+import hashlib
 
 urllib3.disable_warnings()
 
@@ -166,7 +167,7 @@ async def score_req(game_id, glbl_settting, glbl_scores):
 
 async def auth(username, password, websocket, glbl_username, glbl_settting):
     url = f"{TLD}/auth"
-    jsonbody = {"username": username, "password": password}
+    jsonbody = {"username": username, "password": hashlib.sha256(password.encode()).hexdigest()}
     response = requests.post(url, verify=False, json=jsonbody)
     if response.status_code == 200:
         # print(response)
