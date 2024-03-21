@@ -47,7 +47,12 @@ async def get_user_data(req: UserName):
             "deaths": data[2]
         }
     except:
-        return FAIL_MESS
+        return {
+            **FAIL_MESS,
+            "score": data[0],
+            "kills": data[1],
+            "deaths": data[2]
+        }
     
 @app.get("/colour/get")
 async def get_colour(req: UserName):
@@ -58,7 +63,10 @@ async def get_colour(req: UserName):
             "colour": colour
         }
     except:
-        return FAIL_MESS
+        return {
+            **FAIL_MESS,
+            "colour": "ffffffff"
+        }
     
 @app.patch("/colour/update")
 async def change_colour(req: Colour):
@@ -76,7 +84,7 @@ async def create_game(req: UserName):
         res = db.create_match(req.username)
         return {**SUCC_MESS, "game_id": res}
     except:
-        return FAIL_MESS
+        return {**FAIL_MESS, "game_id": ""}
 
 @app.post("/game/add")
 async def add_to_game(req: GameAdd):
@@ -91,7 +99,7 @@ async def add_to_game(req: GameAdd):
 async def update_game_data(req: GameChange):
     try:
         db.change_game_data(req.game_id, req.username, req.score, req.kills, req.deaths)
-        return {**SUCC_MESS}
+        return SUCC_MESS
     except Exception as e:
         print(e)
         return FAIL_MESS
@@ -122,13 +130,13 @@ async def get_filter_values(req: UserName):
             "taps": data
         }
     except:
-        return FAIL_MESS
+        return {**FAIL_MESS, "taps": []}
 
 @app.post("/filter/modify")
 async def modify_filter_vals(req: FilterChange):
     try:
         db.change_filter_vals(req.username, req.taps)
-        return {**SUCC_MESS}
+        return SUCC_MESS
     except:
         return FAIL_MESS
 
