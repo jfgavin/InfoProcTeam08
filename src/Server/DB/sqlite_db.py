@@ -75,9 +75,16 @@ class DB:
         return game_id
     
     def change_game_data(self, game_id, username, score, kills, deaths):
-        query = f"UPDATE Games SET score = {score}, kills = {kills}, deaths = {deaths} WHERE game_id = '{game_id}' AND username = '{username}'"
-        self.cur.execute(query)
-        self.db.commit()
+        query = f"SELECT * FROM Games WHERE game_id = '{game_id}' AND username = '{username}'"
+        res = self.cur.execute(query).fetchall()
+        if len(res) < 1:
+            query = f"INSERT INTO Games VALUES ('{game_id}', '{username}', {score}, {kills}, {deaths})"
+            self.cur.execute(query)
+            self.db.commit()
+        else:
+            query = f"UPDATE Games SET score = {score}, kills = {kills}, deaths = {deaths} WHERE game_id = '{game_id}' AND username = '{username}'"
+            self.cur.execute(query)
+            self.db.commit()
         return game_id
     
     def change_filter_vals(self, username, taps):
