@@ -32,7 +32,7 @@ async def auth_user(req: User):
     except Exception as e:
         return {**FAIL_MESS, "auth": False, "colour": colour}
     
-@app.get("test")
+@app.get("/test")
 def test():
     return "test"
 
