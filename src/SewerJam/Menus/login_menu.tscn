@@ -1,0 +1,107 @@
+[gd_scene load_steps=6 format=3 uid="uid://b7g2a4nwsfve0"]
+
+[ext_resource type="Script" path="res://Menus/login_menu.gd" id="1_jv0k6"]
+[ext_resource type="Theme" uid="uid://djo6l6320888f" path="res://Assets/Themes/GrandStylusTheme.tres" id="2_exnbq"]
+[ext_resource type="Theme" uid="uid://7ss1adox2maa" path="res://Assets/Themes/MontserratMedTheme.tres" id="3_b5vc3"]
+[ext_resource type="Script" path="res://Scripts/WebsocketLogin.gd" id="4_m8jc5"]
+[ext_resource type="Script" path="res://addons/nodewebsockets/websocket_client.gd" id="6_nprpf"]
+
+[node name="PlayerCustomizationMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jv0k6")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_exnbq")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/CenterContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_exnbq")
+text = "Username"
+horizontal_alignment = 1
+
+[node name="Username" type="LineEdit" parent="PanelContainer/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_b5vc3")
+
+[node name="Label3" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_exnbq")
+text = "Password"
+horizontal_alignment = 1
+
+[node name="Password" type="LineEdit" parent="PanelContainer/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_b5vc3")
+
+[node name="Spacer1" type="Control" parent="PanelContainer/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Continue" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 75)
+layout_mode = 2
+theme = ExtResource("2_exnbq")
+text = "CONTINUE"
+
+[node name="Back" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 75)
+layout_mode = 2
+theme = ExtResource("2_exnbq")
+text = "BACK"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Override" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(120, 20)
+layout_mode = 2
+theme = ExtResource("3_b5vc3")
+text = "Websocket
+Override"
+
+[node name="HTTPNode" type="Node" parent="."]
+
+[node name="Client" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_m8jc5")
+
+[node name="Websocket" type="Node" parent="Client"]
+script = ExtResource("6_nprpf")
+url_server = "ws://localhost:12000"
+
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Continue" to="HTTPNode" method="_on_continue_pressed"]
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Continue" to="Client" method="_on_continue_pressed"]
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Override" to="." method="_on_override_pressed"]
+[connection signal="login_successful" from="Client" to="." method="_on_client_login_successful"]
+[connection signal="text_received" from="Client/Websocket" to="Client" method="_on_websocket_text_received"]
