@@ -162,14 +162,14 @@ async def modify_filter_vals(req: FilterChange):
 #         del conns[username]
 #         websocket.close()
 
-def custom_headers():
-    headers = {"Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp"}
-    return headers
+# def custom_headers():
+#     headers = {"Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp"}
+#     return headers
 
-@app.get("/")
-async def get_root():
-    headers = custom_headers()
-    return FileResponse("Game/Webgame1.html", headers=headers)
+# @app.get("/")
+# async def get_root():
+#     headers = custom_headers()
+#     return FileResponse("Game/Webgame1.html", headers=headers)
 
 app.add_middleware(
     CORSMiddleware,
@@ -179,28 +179,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/{file_path:path}")
-async def static_game_assets(file_path: str):
-    # res = 
-    # res.headers = custom_headers()
-    return FileResponse(f"Game/{file_path}", headers=custom_headers())
+# @app.get("/{file_path:path}")
+# async def static_game_assets(file_path: str):
+#     # res = 
+#     # res.headers = custom_headers()
+#     return FileResponse(f"Game/{file_path}", headers=custom_headers())
 
 # app.mount("/", StaticFiles(directory="Game"), name="Game")
 
 if __name__ == "__main__":
     import uvicorn
 
-    # nohup
-    # 18.171.135.226
-    # https://ec2-18-171-135-226.eu-west-2.compute.amazonaws.com:8080/
-    # https
-    # generate keys: openssl req -x509 -newkey rsa:4096 -nodes -out cert.pem -keyout key.pem -days 365
     uvicorn.run("main:app", ssl_keyfile="Credentials/key.pem", ssl_certfile="Credentials/cert.pem", port=8080, host='0.0.0.0', reload=True)
     
     # http
     # uvicorn.run("main:app", port=8080, host='0.0.0.0', reload=True)
-
-
-    # works with:
-    # npm install local-web-server
-    # npx local-web-server --https --cors.embedder-policy "require-corp" --cors.opener-policy "same-origin" --directory "."
