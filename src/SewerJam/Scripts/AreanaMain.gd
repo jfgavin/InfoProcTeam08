@@ -6,15 +6,22 @@ var clients
 @onready var plat = $Spatial/Platform
 @onready var plat_scale = plat.scale
 @onready var websocket = $Client/Websocket
-@onready var timestamp = Time.get_datetime_string_from_system()
+#@onready var timestamp = Time.get_date_string_from_system()
+
+var timestamp: String
 
 var fall_depth = -6
 
 func _ready():
 	clients = GDSync.get_all_clients()
 	GDSync.expose_func(_respawn_all)
-	_send_timestamp()
+	GDSync.expose_func(_set_timestamp)
+	if GDSync.is_host():
+		timestamp = Time.get_datetime_string_from_system().replace(":","-")
+		GDSync.call_func(_set_timestamp, [timestamp])
 	#GDSync.set_lobby_tags("Time", Time.get_datetime_string_from_system())
+	for _i in 5:
+		websocket.send_text("game,"+str(timestamp)+","+str(GDSync.get_player_data(GDSync.get_client_id(), "Username", "UnknownUser")))
 
 func _enter_tree():
 #	Connect all relevant signals. Make sure to handle disconnects!
@@ -78,14 +85,15 @@ func _respawn_all():
 			if player.position.y > fall_depth:
 				var score = GDSync.get_player_data(id, "Score", 0)
 				score += 1
-				websocket.send_text("score," + str(score) + "," + str(GDSync.get_player_data(id, "Username", "")) + "," + timestamp)
+				websocket.send_text("score,"+str(score)+","+str(GDSync.get_player_data(id, "Username", "UnknownUser"))+","+str(timestamp))
 				GDSync.set_player_data("Score", score)
 		player.position = Vector3.ZERO
 		player.linear_velocity = Vector3.ZERO
 		player.angular_velocity = Vector3.ZERO
 		
 func _send_timestamp():
-	GDSync.set_lobby_tag("Time", timestamp)
-	await get_tree().create_timer(0.2).timeout
 	for id in GDSync.get_all_clients():
-		websocket.send_text("game," + GDSync.get_lobby_data("Time", "") +"," + str(GDSync.get_player_data(id, "Username", "")))
+		websocket.send_text("game," + "test5" +"," + str(GDSync.get_player_data(id, "Username", "")))
+
+func _set_timestamp(input_time: String):
+	timestamp = input_time

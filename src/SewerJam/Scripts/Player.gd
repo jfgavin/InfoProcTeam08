@@ -26,11 +26,13 @@ var analog_in: Vector2
 var button: int
 var button_pressed = false
 
+
 func _ready() -> void:
 	$FloorCheck.set_as_top_level(true)
 
 	respawn = global_position
 	offset = cam.global_position - respawn
+
 	set_multiplayer_data.call_deferred()
 
 func set_multiplayer_data():
@@ -40,6 +42,8 @@ func set_multiplayer_data():
 	if GDSync.is_gdsync_owner(self):
 		mesh.get_active_material(0).albedo_color = GDSync.get_player_data(client_id, "Color", Color.WHITE)
 	GDSync.set_player_data("Score", 0)
+
+	
 	
 	
 
@@ -175,3 +179,5 @@ func _on_client_received_controls(my_message):
 				#cam.position.rotated(Vector3.UP, 3*PI/2)
 				#cam.rotate_y(3*PI/2)
 #
+
+
