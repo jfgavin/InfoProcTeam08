@@ -11,4 +11,3 @@ Description of the contents of the folder:
 | marble_db.db  | sqlite database file |
 | setup.sh | bash script to install the modules needed and run the server in the background on the EC2 instance |
 | openapi.json | open api specification for each api endpoint |
-| openapi.html | a nice view of each api endpoint |
